@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCP Design System</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+    /* ─── PRIMITIVES ─────────────────────────────────────── */
+    :root {
+      --primary-25:#FCF7F5; --primary-50:#F9EFEB; --primary-100:#F4DFD7;
+      --primary-200:#E9BFAF; --primary-300:#DD9F88; --primary-400:#D27E60;
+      --primary-500:#C96542; --primary-600:#9F4B2D; --primary-700:#773922;
+      --primary-800:#502616; --primary-900:#28130B; --primary-950:#1C0D08;
+      --secondary-25:#F7FAF9; --secondary-50:#F0F5F2; --secondary-100:#E0EBE6;
+      --secondary-200:#C2D6CC; --secondary-300:#A3C2B3; --secondary-400:#85AD99;
+      --secondary-500:#669980; --secondary-600:#527A66; --secondary-700:#3D5C4D;
+      --secondary-800:#293D33; --secondary-900:#141F1A; --secondary-950:#0E1512;
+      --neutral-0:#FFFFFF; --neutral-50:#FAF9F5; --neutral-100:#F5F4ED;
+      --neutral-200:#EAE5DE; --neutral-300:#BEB9B0; --neutral-400:#928D84;
+      --neutral-500:#6E6960; --neutral-600:#605B53; --neutral-700:#504B44;
+      --neutral-800:#413D37; --neutral-900:#30302E; --neutral-950:#262624;
+      --neutral-1000:#141413;
+      --blue-50:#EAF1FB; --blue-100:#D6E4F6; --blue-200:#A9C8EE; --blue-300:#79AAE4;
+      --blue-400:#4682D5; --blue-500:#3266AD; --blue-600:#24508E; --blue-700:#193D72;
+      --blue-800:#102654; --blue-900:#0C1E36;
+      --green-50:#F4F9EC; --green-100:#E9F1DC; --green-200:#C4DFA4; --green-300:#8DC261;
+      --green-400:#5FA032; --green-500:#4A8428; --green-600:#437426; --green-700:#356020;
+      --green-800:#265B19; --green-900:#0D2208;
+      --yellow-50:#FDF9F0; --yellow-100:#F6EEDF; --yellow-200:#E8D4A8; --yellow-300:#D4AE68;
+      --yellow-400:#C49030; --yellow-500:#A07224; --yellow-600:#805C1F;
+      --yellow-800:#5A4815; --yellow-900:#261D08;
+      --orange-50:#FFF5EC; --orange-100:#FFE6CC; --orange-200:#FFCC99; --orange-300:#FFA85C;
+      --orange-400:#F5813A; --orange-500:#D9621A; --orange-600:#B34C10; --orange-700:#8E3A0C;
+      --orange-800:#6A2A07; --orange-900:#2A1002;
+      --red-50:#FDF2F2; --red-100:#F9E0E0; --red-200:#F0B8B8; --red-300:#E27878;
+      --red-400:#D05050; --red-500:#B53333; --red-600:#A73D39; --red-700:#8A2E2A;
+      --red-800:#7F2C28; --red-900:#370D0D;
+      --font-heading:'Anthropic Serif Display','Georgia',serif;
+      --font-body:'Anthropic Sans Text',system-ui,sans-serif;
+      --font-mono:'JetBrains Mono','SF Mono',monospace;
+    }
+
+    /* ─── THEMES ─────────────────────────────────────────── */
+    [data-theme="light"] {
+      --bg:#FAF9F5; --surface:#FFFFFF; --surface-raised:#FFFFFF; --surface-subtle:#F5F4ED;
+      --border:#EAE5DE; --border-strong:#BEB9B0;
+      --text:#141413; --text-2:#6E6960; --text-3:#928D84;
+      --accent:#C96542; --accent-soft:#F4DFD7;
+      --invert:#FFFFFF; --shadow:rgba(20,20,19,.08); --shadow-lg:rgba(20,20,19,.16);
+    }
+    [data-theme="dark"] {
+      --bg:#141413; --surface:#262624; --surface-raised:#30302E; --surface-subtle:#1E1D1C;
+      --border:#413D37; --border-strong:#504B44;
+      --text:#FAF9F5; --text-2:#928D84; --text-3:#605B53;
+      --accent:#D27E60; --accent-soft:#502616;
+      --invert:#141413; --shadow:rgba(0,0,0,.45); --shadow-lg:rgba(0,0,0,.7);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;transition:background .3s,color .3s;}
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);padding:0 48px;height:56px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,border-color .3s;}
+    .wordmark{font-family:var(--font-heading);font-size:17px;font-weight:400;color:var(--text);letter-spacing:-.01em;}
+    .wordmark em{font-style:normal;color:var(--accent);}
+    .header-right{display:flex;align-items:center;gap:12px;}
+    nav{display:flex;gap:2px;}
+    nav a{font-size:13px;font-weight:500;color:var(--text-2);text-decoration:none;padding:5px 10px;border-radius:6px;transition:color .15s,background .15s;}
+    nav a:hover{color:var(--text);background:var(--surface);}
+    .theme-toggle{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:3px;}
+    .toggle-btn{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;border:none;cursor:pointer;background:transparent;color:var(--text-2);transition:background .2s,color .2s;}
+    .toggle-btn.active{background:var(--bg);color:var(--text);box-shadow:0 1px 3px var(--shadow);}
+
+    /* ─── PAGE ───────────────────────────────────────────── */
+    .page{max-width:1100px;margin:0 auto;padding:64px 48px 120px;}
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero{margin-bottom:72px;}
+    .eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+    .eyebrow::after{content:'';display:block;width:32px;height:1px;background:var(--border);}
+    .hero h1{font-family:var(--font-heading);font-size:clamp(40px,5vw,64px);font-weight:400;letter-spacing:-.03em;line-height:1.0;color:var(--text);margin-bottom:16px;}
+    .hero h1 em{font-style:italic;color:var(--accent);}
+    .hero p{font-size:16px;color:var(--text-2);max-width:500px;line-height:1.7;}
+
+    /* ─── SECTION TITLE ──────────────────────────────────── */
+    .section-title{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;margin-bottom:24px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:72px;scroll-margin-top:72px;}
+    .section-badge{font-size:10px;letter-spacing:.04em;background:var(--surface);border:1px solid var(--border);color:var(--text-3);padding:3px 8px;border-radius:4px;}
+
+    /* ─── COLOR BLOCK ────────────────────────────────────── */
+    .color-block{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px;transition:background .3s,border-color .3s;}
+    .cb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+    .cb-left{display:flex;align-items:center;gap:12px;}
+    .cb-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+    .cb-name{font-size:15px;font-weight:600;color:var(--text);}
+    .cb-desc{font-size:11px;font-family:var(--font-mono);color:var(--text-2);margin-top:2px;}
+    .cb-tag{font-family:var(--font-mono);font-size:10px;padding:3px 8px;border-radius:4px;border:1px solid var(--border);background:var(--surface-subtle);color:var(--text-3);letter-spacing:.03em;}
+
+    /* ─── SWATCH GRID ────────────────────────────────────── */
+    .swatch-grid{display:grid;gap:5px;margin-bottom:20px;}
+    .sw{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 5px 5px;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s;user-select:none;}
+    .sw:hover{transform:scale(1.09);box-shadow:0 8px 28px var(--shadow-lg);z-index:1;}
+    .sw:active{transform:scale(0.97);}
+    .sw-step{font-family:var(--font-mono);font-size:8.5px;font-weight:500;line-height:1;}
+    .sw-hex{font-family:var(--font-mono);font-size:7.5px;line-height:1;opacity:0;transition:opacity .12s;text-transform:uppercase;}
+    .sw:hover .sw-hex{opacity:1;}
+    .sw-flash{position:absolute;inset:0;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:9px;font-weight:500;background:rgba(0,0,0,.4);color:#fff;opacity:0;pointer-events:none;transition:opacity .1s;}
+    .sw.copied .sw-flash{opacity:1;}
+
+    /* ─── DIVIDER ────────────────────────────────────────── */
+    .cb-divider{height:1px;background:var(--border);margin:20px 0;}
+
+    /* ─── DEMO ROW ───────────────────────────────────────── */
+    .demo-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+    .demo-btn{display:inline-flex;align-items:center;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:var(--font-body);transition:opacity .15s;}
+    .demo-btn:hover{opacity:.85;}
+    .demo-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:500;font-family:var(--font-mono);}
+    .demo-input{padding:7px 12px;border-radius:7px;font-size:12px;font-family:var(--font-body);background:var(--bg);color:var(--text);outline:none;min-width:160px;}
+
+    /* ─── ALPHA TOKENS ───────────────────────────────────── */
+    .alpha-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+    .alpha-card{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-subtle);cursor:pointer;transition:box-shadow .15s;}
+    .alpha-card:hover{box-shadow:0 2px 8px var(--shadow);}
+    .alpha-swatch{width:22px;height:22px;border-radius:4px;border:1px solid var(--border);flex-shrink:0;background-image:repeating-conic-gradient(#aaa 0% 25%,#fff 0% 50%);background-size:8px 8px;}
+    .alpha-inner{width:100%;height:100%;border-radius:inherit;}
+    .alpha-label{font-size:11px;font-weight:600;color:var(--text);}
+    .alpha-tok{font-size:9px;font-family:var(--font-mono);color:var(--text-3);margin-top:1px;}
+
+    /* ─── CHIP ───────────────────────────────────────────── */
+    .chip{display:inline-block;font-family:var(--font-mono);font-size:10px;background:var(--surface-subtle);border:1px solid var(--border);padding:2px 6px;border-radius:4px;color:var(--text-2);cursor:pointer;transition:background .1s,color .1s,border-color .1s;}
+    .chip:hover{background:var(--text);color:var(--invert);border-color:var(--text);}
+    .chip.ok{background:var(--green-500);color:#fff;border-color:var(--green-500);}
+
+    /* ─── MODE PREVIEW ───────────────────────────────────── */
+    .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:40px;}
+    .mode-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:background .3s,border-color .3s;}
+    .mode-panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);}
+    .mode-dot{width:7px;height:7px;border-radius:50%;}
+    .mode-ui{display:flex;height:110px;}
+    .mp-sidebar{width:84px;padding:8px 7px;display:flex;flex-direction:column;gap:2px;border-right:1px solid;flex-shrink:0;}
+    .mp-nav{font-family:var(--font-mono);font-size:8px;padding:3px 6px;border-radius:4px;}
+    .mp-main{flex:1;padding:8px;}
+    .mp-card{border:1px solid;border-radius:6px;padding:8px 10px;height:100%;display:flex;flex-direction:column;gap:3px;}
+    .mp-title{font-size:9px;font-weight:600;}
+    .mp-body{font-size:8px;flex:1;}
+    .mp-cta{font-family:var(--font-mono);font-size:8px;font-weight:500;align-self:flex-end;}
+    .mode-tokens{padding:16px 20px;display:grid;gap:8px;}
+    .mt-row{display:flex;align-items:center;gap:10px;}
+    .mt-chip{width:20px;height:20px;border-radius:5px;flex-shrink:0;border:1px solid rgba(128,128,128,.15);}
+    .mt-label{font-family:var(--font-mono);font-size:11px;color:var(--text-3);flex:1;}
+    .mt-val{font-family:var(--font-mono);font-size:11px;color:var(--text-2);cursor:pointer;padding:2px 6px;border-radius:4px;transition:background .1s,color .1s;}
+    .mt-val:hover{background:var(--text);color:var(--invert);}
+    .mt-val.ok{background:var(--green-500);color:#fff;}
+
+    /* ─── SEMANTIC GROUPS ────────────────────────────────── */
+    .sem-section{margin-bottom:36px;}
+    .sem-section-label{font-size:10px;font-family:var(--font-mono);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .sem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+    .sem-card{background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;padding:12px 14px;transition:background .3s,border-color .3s;}
+    .sem-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .sem-swatch{width:30px;height:30px;border-radius:6px;border:1px solid rgba(128,128,128,.15);flex-shrink:0;}
+    .sem-name{font-size:11px;font-weight:600;color:var(--text);font-family:var(--font-mono);}
+    .sem-role{font-size:11px;color:var(--text-2);margin-top:1px;}
+    .sem-rows{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--border);}
+    .sem-row{display:flex;justify-content:space-between;align-items:center;}
+    .sem-row-label{font-size:10px;color:var(--text-3);}
+    .sem-row-val{font-size:10px;font-family:var(--font-mono);background:var(--surface);border:1px solid var(--border);color:var(--text-2);padding:2px 6px;border-radius:3px;cursor:pointer;transition:background .1s,color .1s;}
+    .sem-row-val:hover{background:var(--text);color:var(--invert);}
+    .sem-row-val.ok{background:var(--green-500);color:#fff;}
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+    .type-outer{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;transition:background .3s,border-color .3s;}
+    .type-families{display:grid;grid-template-columns:repeat(3,1fr);}
+    .type-fam-card{padding:24px 28px;border-right:1px solid var(--border);}
+    .type-fam-card:last-child{border-right:none;}
+    .type-fam-label{font-size:11px;color:var(--text-3);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .type-sample{color:var(--text);}
+    .type-scale-block{padding:24px 28px;border-top:1px solid var(--border);}
+    .type-scale-lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px;}
+    .type-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);}
+    .type-row:last-child{border-bottom:none;}
+    .type-row-meta{display:flex;gap:8px;align-items:center;flex-shrink:0;width:220px;}
+    .type-detail{font-size:10px;font-family:var(--font-mono);color:var(--text-3);}
+    .type-specimen{flex:1;color:var(--text);}
+    .weight-grid{display:flex;gap:12px;flex-wrap:wrap;padding:24px 28px;border-top:1px solid var(--border);}
+    .weight-card{flex:1;min-width:120px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;padding:16px 18px;text-align:center;}
+    .weight-name{color:var(--text);margin-bottom:8px;}
+
+    /* ─── SPACING ────────────────────────────────────────── */
+    .spacing-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px;transition:background .3s,border-color .3s;}
+    .spacing-row{display:flex;align-items:center;gap:16px;padding:7px 0;border-bottom:1px solid var(--border);}
+    .spacing-row:last-child{border-bottom:none;}
+    .spacing-tok{width:90px;flex-shrink:0;}
+    .spacing-bar-wrap{flex:1;height:14px;display:flex;align-items:center;}
+    .spacing-bar{height:6px;border-radius:2px;background:var(--accent);opacity:.55;min-width:2px;}
+    .spacing-val{font-size:11px;font-family:var(--font-mono);color:var(--text-3);width:48px;text-align:right;flex-shrink:0;cursor:pointer;border-radius:4px;padding:1px 4px;transition:background .1s,color .1s;}
+    .spacing-val:hover{background:var(--text);color:var(--invert);}
+    .spacing-val.ok{background:var(--green-500);color:#fff;}
+
+    /* ─── BORDERS ────────────────────────────────────────── */
+    .border-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .border-inner{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;transition:background .3s,border-color .3s;}
+    .border-inner-title{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px;}
+    .border-row{display:flex;flex-wrap:wrap;gap:20px;}
+    .border-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+    .border-box{width:72px;height:72px;background:var(--surface-subtle);border-color:var(--text);}
+    .radius-box{width:72px;height:72px;background:var(--accent);opacity:.75;}
+    .border-val{font-size:10px;font-family:var(--font-mono);color:var(--text-3);border-radius:4px;padding:1px 4px;cursor:pointer;transition:background .1s,color .1s;}
+    .border-val:hover{background:var(--text);color:var(--invert);}
+    .border-val.ok{background:var(--green-500);color:#fff;}
+
+    /* ─── TOAST ──────────────────────────────────────────── */
+    #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--text);color:var(--invert);font-family:var(--font-mono);font-size:12px;font-weight:500;padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:9999;white-space:nowrap;box-shadow:0 4px 16px var(--shadow-lg);}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    @media(max-width:900px){
+      header{padding:0 20px;}nav{display:none;}
+      .page{padding:40px 20px 80px;}
+      .type-families{grid-template-columns:1fr;}
+      .type-fam-card{border-right:none;border-bottom:1px solid var(--border);}
+      .type-fam-card:last-child{border-bottom:none;}
+      .mode-grid,.border-pair{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">MCP <em>Design System</em></div>
+  <div class="header-right">
+    <nav>
+      <a href="#primitives">Primitives</a>
+      <a href="#semantics">Semantics</a>
+      <a href="#typography">Typography</a>
+      <a href="#spacing">Spacing</a>
+    </nav>
+    <div class="theme-toggle">
+      <button class="toggle-btn" id="btn-light" onclick="setTheme('light')">☀ Light</button>
+      <button class="toggle-btn active" id="btn-dark" onclick="setTheme('dark')">◑ Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="eyebrow">Design System · v1.0</div>
+    <h1>Primitives &amp; <em>Semantics</em></h1>
+    <p>Token reference sourced from the Figma variable library. Click any swatch or value to copy it.</p>
+  </div>
+
+  <!-- ══════════════════════════════ PRIMITIVES ══════════════════════════════ -->
+  <div class="section-title" id="primitives">
+    Primitives
+    <span class="section-badge">Raw named values — the foundation</span>
+  </div>
+
+  <!-- PRIMARY -->
+  <div class="color-block">
+    <div class="cb-header">
+      <div class="cb-left">
+        <div class="cb-dot" style="background:#C96542"></div>
+        <div>
+          <div class="cb-name">Primary — Terracotta</div>
+          <div class="cb-desc">color/primary · 12 steps</div>
+        </div>
+      </div>
+      <span class="cb-tag">Warm brown · brand scale</span>
+    </div>
+    <div class="swatch-grid" id="swg-primary"></div>
+    <div class="cb-divider"></div>
+    <div class="demo-row" id="demo-primary"></div>
+  </div>
+
+  <!-- SECONDARY -->
+  <div class="color-block">
+    <div class="cb-header">
+      <div class="cb-left">
+        <div class="cb-dot" style="background:#669980"></div>
+        <div>
+          <div class="cb-name">Secondary — Sage</div>
+          <div class="cb-desc">color/secondary · 12 steps</div>
+        </div>
+      </div>
+      <span class="cb-tag">Forest green · supporting scale</span>
+    </div>
+    <div class="swatch-grid" id="swg-secondary"></div>
+    <div class="cb-divider"></div>
+    <div class="demo-row" id="demo-secondary"></div>
+  </div>
+
+  <!-- NEUTRAL -->
+  <div class="color-block">
+    <div class="cb-header">
+      <div class="cb-left">
+        <div class="cb-dot" style="background:#928D84"></div>
+        <div>
+          <div class="cb-name">Neutral</div>
+          <div class="cb-desc">color/neutral · 13 steps + alpha variants</div>
+        </div>
+      </div>
+      <span class="cb-tag">Warm greys · surfaces &amp; text</span>
+    </div>
+    <div class="swatch-grid" id="swg-neutral"></div>
+    <div style="margin-top:8px;">
+      <div style="font-size:10px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;">Alpha variants</div>
+      <div class="alpha-grid" id="alpha-tokens"></div>
+    </div>
+  </div>
+
+  <!-- SYSTEM -->
+  <div class="color-block">
+    <div class="cb-header">
+      <div class="cb-left">
+        <div class="cb-dot" style="background:#4682D5"></div>
+        <div>
+          <div class="cb-name">System</div>
+          <div class="cb-desc">Semantic feedback · 5 scales</div>
+        </div>
+      </div>
+      <span class="cb-tag">Blue · Green · Yellow · Orange · Red</span>
+    </div>
+    <div id="system-scales"></div>
+  </div>
+
+  <!-- ══════════════════════════════ SEMANTICS ══════════════════════════════ -->
+  <div class="section-title" id="semantics">
+    Semantics
+    <span class="section-badge">Role-based aliases — reference these in components</span>
+  </div>
+
+  <div class="mode-grid" id="mode-grid"></div>
+  <div id="sem-groups"></div>
+
+  <!-- ══════════════════════════════ TYPOGRAPHY ══════════════════════════════ -->
+  <div class="section-title" id="typography">
+    Typography
+    <span class="section-badge">3 families · responsive scale · 110/130% line-height</span>
+  </div>
+
+  <div class="type-outer">
+    <div class="type-families">
+      <div class="type-fam-card">
+        <div class="type-fam-label">font/family/heading <span class="chip" onclick="copyVal('Anthropic Serif Display',this)">Anthropic Serif Display</span></div>
+        <div class="type-sample" style="font-family:var(--font-heading);font-size:28px;line-height:1.1;font-weight:400;">The quick brown fox</div>
+      </div>
+      <div class="type-fam-card">
+        <div class="type-fam-label">font/family/body <span class="chip" onclick="copyVal('Anthropic Sans Text',this)">Anthropic Sans Text</span></div>
+        <div class="type-sample" style="font-family:var(--font-body);font-size:18px;line-height:1.4;font-weight:400;">The quick brown fox jumps over the lazy dog</div>
+      </div>
+      <div class="type-fam-card">
+        <div class="type-fam-label">font/family/mono <span class="chip" onclick="copyVal('JetBrains Mono',this)">JetBrains Mono</span></div>
+        <div class="type-sample" style="font-family:var(--font-mono);font-size:14px;line-height:1.5;font-weight:400;">const color = 'primary-500';</div>
+      </div>
+    </div>
+
+    <div class="type-scale-block">
+      <div class="type-scale-lbl">Headings — Responsive · 110% line-height</div>
+      <div id="heading-scale"></div>
+    </div>
+
+    <div class="type-scale-block">
+      <div class="type-scale-lbl">Body — 130% line-height</div>
+      <div id="body-scale"></div>
+    </div>
+
+    <div class="weight-grid">
+      <div class="weight-card">
+        <div class="weight-name" style="font-size:20px;font-weight:400;">Regular</div>
+        <span class="chip" style="margin-top:8px;display:inline-block;" onclick="copyVal('font/weight/regular',this)">font/weight/regular · 400</span>
+      </div>
+      <div class="weight-card">
+        <div class="weight-name" style="font-size:20px;font-weight:500;">Medium</div>
+        <span class="chip" style="margin-top:8px;display:inline-block;" onclick="copyVal('font/weight/medium',this)">font/weight/medium · 500</span>
+      </div>
+      <div class="weight-card">
+        <div class="weight-name" style="font-size:20px;font-weight:600;">Semibold</div>
+        <span class="chip" style="margin-top:8px;display:inline-block;" onclick="copyVal('font/weight/semibold',this)">font/weight/semibold · 600</span>
+      </div>
+      <div class="weight-card">
+        <div class="weight-name" style="font-size:20px;font-weight:700;">Bold</div>
+        <span class="chip" style="margin-top:8px;display:inline-block;" onclick="copyVal('font/weight/bold',this)">font/weight/bold · 700</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ SPACING ══════════════════════════════ -->
+  <div class="section-title" id="spacing">
+    Spacing
+    <span class="section-badge">Size scale · padding, margins, gaps</span>
+  </div>
+  <div class="spacing-card" id="spacing-scale"></div>
+
+  <!-- ══════════════════════════════ BORDERS ══════════════════════════════ -->
+  <div class="section-title" id="borders">
+    Borders
+    <span class="section-badge">Radius &amp; width tokens</span>
+  </div>
+  <div class="border-pair">
+    <div class="border-inner">
+      <div class="border-inner-title">Border Radius</div>
+      <div class="border-row" id="radius-grid"></div>
+    </div>
+    <div class="border-inner">
+      <div class="border-inner-title">Border Width</div>
+      <div class="border-row" id="border-grid"></div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<div id="toast"></div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+
+const PRIMARY = [
+  {n:'primary-25', s:'25', h:'#FCF7F5'},{n:'primary-50', s:'50', h:'#F9EFEB'},
+  {n:'primary-100',s:'100',h:'#F4DFD7'},{n:'primary-200',s:'200',h:'#E9BFAF'},
+  {n:'primary-300',s:'300',h:'#DD9F88'},{n:'primary-400',s:'400',h:'#D27E60'},
+  {n:'primary-500',s:'500',h:'#C96542'},{n:'primary-600',s:'600',h:'#9F4B2D'},
+  {n:'primary-700',s:'700',h:'#773922'},{n:'primary-800',s:'800',h:'#502616'},
+  {n:'primary-900',s:'900',h:'#28130B'},{n:'primary-950',s:'950',h:'#1C0D08'},
+];
+const SECONDARY = [
+  {n:'secondary-25', s:'25', h:'#F7FAF9'},{n:'secondary-50', s:'50', h:'#F0F5F2'},
+  {n:'secondary-100',s:'100',h:'#E0EBE6'},{n:'secondary-200',s:'200',h:'#C2D6CC'},
+  {n:'secondary-300',s:'300',h:'#A3C2B3'},{n:'secondary-400',s:'400',h:'#85AD99'},
+  {n:'secondary-500',s:'500',h:'#669980'},{n:'secondary-600',s:'600',h:'#527A66'},
+  {n:'secondary-700',s:'700',h:'#3D5C4D'},{n:'secondary-800',s:'800',h:'#293D33'},
+  {n:'secondary-900',s:'900',h:'#141F1A'},{n:'secondary-950',s:'950',h:'#0E1512'},
+];
+const NEUTRAL = [
+  {n:'neutral-0',   s:'0',   h:'#FFFFFF'},{n:'neutral-50',  s:'50',  h:'#FAF9F5'},
+  {n:'neutral-100', s:'100', h:'#F5F4ED'},{n:'neutral-200', s:'200', h:'#EAE5DE'},
+  {n:'neutral-300', s:'300', h:'#BEB9B0'},{n:'neutral-400', s:'400', h:'#928D84'},
+  {n:'neutral-500', s:'500', h:'#6E6960'},{n:'neutral-600', s:'600', h:'#605B53'},
+  {n:'neutral-700', s:'700', h:'#504B44'},{n:'neutral-800', s:'800', h:'#413D37'},
+  {n:'neutral-900', s:'900', h:'#30302E'},{n:'neutral-950', s:'950', h:'#262624'},
+  {n:'neutral-1000',s:'1000',h:'#141413'},
+];
+const ALPHA = [
+  {n:'neutral/0-50',   h:'rgba(255,255,255,0.5)',  label:'white 50%'},
+  {n:'neutral/0-15',   h:'rgba(255,255,255,0.15)', label:'white 15%'},
+  {n:'neutral/0-10',   h:'rgba(255,255,255,0.10)', label:'white 10%'},
+  {n:'neutral/1000-50',h:'rgba(12,13,14,0.5)',     label:'black 50%'},
+  {n:'neutral/1000-15',h:'rgba(12,13,14,0.15)',    label:'black 15%'},
+  {n:'neutral/1000-10',h:'rgba(12,13,14,0.10)',    label:'black 10%'},
+];
+const SYSTEM = [
+  {label:'Blue',  dot:'#4682D5', swatches:[
+    {n:'blue-50',h:'#EAF1FB'},{n:'blue-100',h:'#D6E4F6'},{n:'blue-200',h:'#A9C8EE'},
+    {n:'blue-300',h:'#79AAE4'},{n:'blue-400',h:'#4682D5'},{n:'blue-500',h:'#3266AD'},
+    {n:'blue-600',h:'#24508E'},{n:'blue-700',h:'#193D72'},{n:'blue-800',h:'#102654'},{n:'blue-900',h:'#0C1E36'},
+  ]},
+  {label:'Green', dot:'#5FA032', swatches:[
+    {n:'green-50',h:'#F4F9EC'},{n:'green-100',h:'#E9F1DC'},{n:'green-200',h:'#C4DFA4'},
+    {n:'green-300',h:'#8DC261'},{n:'green-400',h:'#5FA032'},{n:'green-500',h:'#4A8428'},
+    {n:'green-600',h:'#437426'},{n:'green-700',h:'#356020'},{n:'green-800',h:'#265B19'},{n:'green-900',h:'#0D2208'},
+  ]},
+  {label:'Yellow',dot:'#C49030', swatches:[
+    {n:'yellow-50',h:'#FDF9F0'},{n:'yellow-100',h:'#F6EEDF'},{n:'yellow-200',h:'#E8D4A8'},
+    {n:'yellow-300',h:'#D4AE68'},{n:'yellow-400',h:'#C49030'},{n:'yellow-500',h:'#A07224'},
+    {n:'yellow-600',h:'#805C1F'},{n:'yellow-800',h:'#5A4815'},{n:'yellow-900',h:'#261D08'},
+  ]},
+  {label:'Orange',dot:'#F5813A', swatches:[
+    {n:'orange-50',h:'#FFF5EC'},{n:'orange-100',h:'#FFE6CC'},{n:'orange-200',h:'#FFCC99'},
+    {n:'orange-300',h:'#FFA85C'},{n:'orange-400',h:'#F5813A'},{n:'orange-500',h:'#D9621A'},
+    {n:'orange-600',h:'#B34C10'},{n:'orange-700',h:'#8E3A0C'},{n:'orange-800',h:'#6A2A07'},{n:'orange-900',h:'#2A1002'},
+  ]},
+  {label:'Red',   dot:'#D05050', swatches:[
+    {n:'red-50',h:'#FDF2F2'},{n:'red-100',h:'#F9E0E0'},{n:'red-200',h:'#F0B8B8'},
+    {n:'red-300',h:'#E27878'},{n:'red-400',h:'#D05050'},{n:'red-500',h:'#B53333'},
+    {n:'red-600',h:'#A73D39'},{n:'red-700',h:'#8A2E2A'},{n:'red-800',h:'#7F2C28'},{n:'red-900',h:'#370D0D'},
+  ]},
+];
+const SEMANTICS = {
+  bg:[
+    {name:'bg/page',    light:{tok:'neutral-50',  h:'#FAF9F5'},dark:{tok:'neutral-1000',h:'#141413'},role:'Page background'},
+    {name:'bg/surface', light:{tok:'neutral-0',   h:'#FFFFFF'},dark:{tok:'neutral-950', h:'#262624'},role:'Cards, panels'},
+    {name:'bg/raised',  light:{tok:'neutral-0',   h:'#FFFFFF'},dark:{tok:'neutral-900', h:'#30302E'},role:'Elevated surfaces'},
+    {name:'bg/subtle',  light:{tok:'neutral-100', h:'#F5F4ED'},dark:{tok:'neutral-950', h:'#262624'},role:'Hover, pressed states'},
+  ],
+  content:[
+    {name:'content/base',     light:{tok:'neutral-1000',h:'#141413'},dark:{tok:'neutral-50', h:'#FAF9F5'},role:'Primary text'},
+    {name:'content/secondary',light:{tok:'neutral-500', h:'#6E6960'},dark:{tok:'neutral-400',h:'#928D84'},role:'Supporting text'},
+    {name:'content/tertiary', light:{tok:'neutral-400', h:'#928D84'},dark:{tok:'neutral-600',h:'#605B53'},role:'Placeholder, hints'},
+    {name:'content/disabled', light:{tok:'neutral-300', h:'#BEB9B0'},dark:{tok:'neutral-700',h:'#504B44'},role:'Disabled states'},
+    {name:'content/inverse',  light:{tok:'neutral-0',   h:'#FFFFFF'},dark:{tok:'neutral-1000',h:'#141413'},role:'On dark/light backgrounds'},
+    {name:'content/accent',   light:{tok:'primary-600', h:'#9F4B2D'},dark:{tok:'primary-300',h:'#DD9F88'},role:'Brand emphasis'},
+  ],
+  border:[
+    {name:'border/default',light:{tok:'neutral-200',h:'#EAE5DE'},dark:{tok:'neutral-800',h:'#413D37'},role:'Default borders'},
+    {name:'border/strong', light:{tok:'neutral-300',h:'#BEB9B0'},dark:{tok:'neutral-700',h:'#504B44'},role:'Emphasized borders'},
+    {name:'border/focus',  light:{tok:'primary-500',h:'#C96542'},dark:{tok:'primary-400',h:'#D27E60'},role:'Keyboard focus ring'},
+    {name:'border/error',  light:{tok:'red-500',   h:'#B53333'},dark:{tok:'red-400',   h:'#D05050'},role:'Error state'},
+  ],
+  interactive:[
+    {name:'interactive/primary',      light:{tok:'primary-500',  h:'#C96542'},dark:{tok:'primary-400',  h:'#D27E60'},role:'Primary button, CTA'},
+    {name:'interactive/primary-hover',light:{tok:'primary-600',  h:'#9F4B2D'},dark:{tok:'primary-300',  h:'#DD9F88'},role:'Hover on primary'},
+    {name:'interactive/secondary',    light:{tok:'secondary-500',h:'#669980'},dark:{tok:'secondary-400',h:'#85AD99'},role:'Secondary button'},
+    {name:'interactive/ghost',        light:{tok:'neutral-100',  h:'#F5F4ED'},dark:{tok:'neutral-800',  h:'#413D37'},role:'Ghost/text button'},
+  ],
+  status:[
+    {name:'status/error',  light:{tok:'red-500',   h:'#B53333'},dark:{tok:'red-400',   h:'#D05050'},role:'Error'},
+    {name:'status/warning',light:{tok:'orange-500',h:'#D9621A'},dark:{tok:'orange-400',h:'#F5813A'},role:'Warning'},
+    {name:'status/success',light:{tok:'green-500', h:'#4A8428'},dark:{tok:'green-400', h:'#5FA032'},role:'Success'},
+    {name:'status/info',   light:{tok:'blue-500',  h:'#3266AD'},dark:{tok:'blue-400',  h:'#4682D5'},role:'Informational'},
+  ],
+};
+const HEADINGS=[
+  {tok:'heading/3xl',desktop:80,mobile:64},{tok:'heading/2xl',desktop:64,mobile:56},
+  {tok:'heading/xl', desktop:40,mobile:32},{tok:'heading/lg', desktop:32,mobile:26},
+  {tok:'heading/md', desktop:26,mobile:22},{tok:'heading/sm', desktop:22,mobile:18},
+  {tok:'heading/xs', desktop:18,mobile:16},
+];
+const BODY=[
+  {tok:'body/xl',size:22},{tok:'body/lg',size:18},{tok:'body/md',size:16},
+  {tok:'body/sm',size:14},{tok:'body/xs',size:12},
+];
+const SIZES=[
+  {tok:'size/0-25',px:1},{tok:'size/0-5',px:2},{tok:'size/1',px:4},{tok:'size/2',px:8},
+  {tok:'size/3',px:12},{tok:'size/4',px:16},{tok:'size/6',px:24},{tok:'size/8',px:32},
+  {tok:'size/10',px:40},{tok:'size/16',px:64},{tok:'size/20',px:80},{tok:'size/30',px:120},
+];
+const RADII=[
+  {tok:'radius/sm',px:4,val:'4px'},{tok:'radius/md',px:8,val:'8px'},
+  {tok:'radius/lg',px:12,val:'12px'},{tok:'radius/xl',px:16,val:'16px'},
+  {tok:'radius/3xl',px:24,val:'24px'},{tok:'radius/full',px:9999,val:'∞'},
+];
+const BORDERS=[
+  {tok:'border/sm',px:1},{tok:'border/md',px:2},{tok:'border/lg',px:3},{tok:'border/xl',px:4},
+];
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────
+
+function lum(hex){
+  if(!hex.startsWith('#'))return .5;
+  const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+  return .2126*r+.7152*g+.0722*b;
+}
+const tc=hex=>lum(hex)>.45?'#141413':'#FAF9F5';
+
+let toastT;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2000);
+}
+function copyVal(text,el){
+  navigator.clipboard.writeText(text).then(()=>{
+    if(el){el.classList.add('ok');const o=el.textContent;el.textContent='✓';setTimeout(()=>{el.classList.remove('ok');el.textContent=o;},1500);}
+    showToast('Copied: '+text);
+  });
+}
+function copySwatch(el){
+  const hex=el.dataset.hex;
+  navigator.clipboard.writeText(hex).then(()=>{
+    el.classList.add('copied');setTimeout(()=>el.classList.remove('copied'),1200);
+    showToast('Copied: '+hex);
+  });
+}
+
+// ─── RENDER: SWATCH GRID ──────────────────────────────────────────────────
+
+function renderSwatchGrid(data,containerId){
+  const c=document.getElementById(containerId);
+  c.style.gridTemplateColumns=`repeat(${data.length},1fr)`;
+  c.innerHTML=data.map(({n,s,h})=>{
+    const col=tc(h);
+    return `<div class="sw" data-hex="${h}" onclick="copySwatch(this)" title="${n}" style="background:${h}">
+      <span class="sw-step" style="color:${col}">${s}</span>
+      <span class="sw-hex" style="color:${col}">${h}</span>
+      <div class="sw-flash">✓</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── RENDER: SYSTEM SCALES ────────────────────────────────────────────────
+
+function renderSystemScales(){
+  document.getElementById('system-scales').innerHTML=SYSTEM.map(({label,dot,swatches})=>`
+    <div style="margin-bottom:20px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:${dot};flex-shrink:0;"></div>
+        <span style="font-size:12px;font-weight:600;color:var(--text);">${label}</span>
+        <span style="font-size:10px;font-family:var(--font-mono);color:var(--text-3);">${swatches.length} steps</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(${swatches.length},1fr);gap:5px;">
+        ${swatches.map(({n,h})=>{
+          const s=n.replace(/^\w+-/,''),col=tc(h);
+          return `<div class="sw" data-hex="${h}" onclick="copySwatch(this)" title="${n}" style="background:${h}">
+            <span class="sw-step" style="color:${col}">${s}</span>
+            <span class="sw-hex" style="color:${col}">${h}</span>
+            <div class="sw-flash">✓</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── RENDER: ALPHA ────────────────────────────────────────────────────────
+
+function renderAlpha(){
+  document.getElementById('alpha-tokens').innerHTML=ALPHA.map(({n,h,label})=>`
+    <div class="alpha-card" onclick="copyVal('${n}',this)" title="${n}">
+      <div class="alpha-swatch"><div class="alpha-inner" style="background:${h}"></div></div>
+      <div>
+        <div class="alpha-label">${label}</div>
+        <div class="alpha-tok">${n}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── RENDER: COMPONENT DEMOS ──────────────────────────────────────────────
+
+function renderDemos(){
+  document.getElementById('demo-primary').innerHTML=`
+    <button class="demo-btn" style="background:#C96542;color:#fff;" onclick="copyVal('primary-500',null)">Primary button</button>
+    <button class="demo-btn" style="background:#F4DFD7;color:#9F4B2D;border:1px solid #E9BFAF;" onclick="copyVal('primary-100',null)">Secondary</button>
+    <span class="demo-badge" style="background:#F4DFD7;color:#773922;border:1px solid #DD9F88;">primary-100 tag</span>
+    <input class="demo-input" style="border:1.5px solid #C96542;box-shadow:0 0 0 3px rgba(201,101,66,.16);" value="Focused — primary-500" readonly />
+  `;
+  document.getElementById('demo-secondary').innerHTML=`
+    <button class="demo-btn" style="background:#669980;color:#fff;" onclick="copyVal('secondary-500',null)">Secondary button</button>
+    <button class="demo-btn" style="background:#E0EBE6;color:#3D5C4D;border:1px solid #C2D6CC;" onclick="copyVal('secondary-100',null)">Ghost</button>
+    <span class="demo-badge" style="background:#E0EBE6;color:#293D33;border:1px solid #A3C2B3;">secondary-100 tag</span>
+    <input class="demo-input" style="border:1.5px solid #669980;box-shadow:0 0 0 3px rgba(102,153,128,.16);" value="Focused — secondary-500" readonly />
+  `;
+}
+
+// ─── RENDER: MODE PREVIEW ─────────────────────────────────────────────────
+
+function renderModePreview(){
+  const L={bg:'#FAF9F5',sur:'#FFFFFF',brd:'#EAE5DE',txt:'#141413',txt2:'#6E6960',acc:'#C96542',navA:'#F4DFD7',navAt:'#9F4B2D'};
+  const D={bg:'#141413',sur:'#262624',brd:'#413D37',txt:'#FAF9F5',txt2:'#928D84',acc:'#D27E60',navA:'#30302E',navAt:'#D27E60'};
+  const panel=(m,c,lbl,dot,tokens)=>`
+    <div class="mode-panel">
+      <div class="mode-panel-header">${lbl}<div class="mode-dot" style="background:${dot}"></div></div>
+      <div class="mode-ui" style="background:${c.bg}">
+        <div class="mp-sidebar" style="background:${c.sur};border-color:${c.brd}">
+          <div class="mp-nav" style="background:${c.navA};color:${c.navAt};font-weight:600;">Dashboard</div>
+          <div class="mp-nav" style="color:${c.txt2}">Projects</div>
+          <div class="mp-nav" style="color:${c.txt2}">Settings</div>
+        </div>
+        <div class="mp-main">
+          <div class="mp-card" style="background:${c.sur};border-color:${c.brd}">
+            <div class="mp-title" style="color:${c.txt}">Overview</div>
+            <div class="mp-body" style="color:${c.txt2}">Everything looks ${m==='light'?'great today':'great tonight'}.</div>
+            <div class="mp-cta" style="color:${c.acc}">Open →</div>
+          </div>
+        </div>
+      </div>
+      <div class="mode-tokens">${tokens.map(([lbl,chip,brd])=>`
+        <div class="mt-row">
+          <div class="mt-chip" style="background:${chip};${brd?'border-color:'+brd:''}"></div>
+          <span class="mt-label">${lbl}</span>
+          <span class="mt-val" onclick="copyVal('${chip}',this)">${chip}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('mode-grid').innerHTML=
+    panel('light',L,'☀ Light mode','#C96542',[
+      ['bg/page',L.bg,L.brd],['bg/surface',L.sur,L.brd],['content/base',L.txt,''],
+      ['content/secondary',L.txt2,''],['interactive/primary',L.acc,''],['border/default',L.brd,''],
+    ])+
+    panel('dark',D,'◑ Dark mode','#D27E60',[
+      ['bg/page',D.bg,''],['bg/surface',D.sur,''],['content/base',D.txt,''],
+      ['content/secondary',D.txt2,''],['interactive/primary',D.acc,''],['border/default',D.brd,''],
+    ]);
+}
+
+// ─── RENDER: SEMANTICS ────────────────────────────────────────────────────
+
+function renderSemGroups(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const sections=[['Background','bg'],['Content','content'],['Border','border'],['Interactive','interactive'],['Status','status']];
+  document.getElementById('sem-groups').innerHTML=sections.map(([label,key])=>`
+    <div class="sem-section">
+      <div class="sem-section-label">${label}</div>
+      <div class="sem-grid">
+        ${SEMANTICS[key].map(({name,light,dark,role})=>{
+          const a=isDark?dark:light;
+          return `<div class="sem-card">
+            <div class="sem-card-top">
+              <div class="sem-swatch" style="background:${a.h}"></div>
+              <div><div class="sem-name">${name}</div><div class="sem-role">${role}</div></div>
+            </div>
+            <div class="sem-rows">
+              <div class="sem-row"><span class="sem-row-label">☀ Light</span><span class="sem-row-val" onclick="copyVal('${light.tok}',this)">${light.tok}</span></div>
+              <div class="sem-row"><span class="sem-row-label">◑ Dark</span><span class="sem-row-val" onclick="copyVal('${dark.tok}',this)">${dark.tok}</span></div>
+              <div class="sem-row"><span class="sem-row-label">Hex</span><span class="sem-row-val" onclick="copyVal('${a.h}',this)">${a.h}</span></div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── RENDER: TYPE ─────────────────────────────────────────────────────────
+
+function renderTypeScales(){
+  document.getElementById('heading-scale').innerHTML=HEADINGS.map(({tok,desktop,mobile})=>`
+    <div class="type-row">
+      <div class="type-row-meta">
+        <span class="chip" onclick="copyVal('${tok}',this)">${tok}</span>
+        <span class="type-detail">D:${desktop} M:${mobile}px</span>
+      </div>
+      <div class="type-specimen" style="font-family:var(--font-heading);font-size:${Math.min(desktop,52)}px;font-weight:400;line-height:1.1;">Heading</div>
+    </div>
+  `).join('');
+  document.getElementById('body-scale').innerHTML=BODY.map(({tok,size})=>`
+    <div class="type-row">
+      <div class="type-row-meta">
+        <span class="chip" onclick="copyVal('${tok}',this)">${tok}</span>
+        <span class="type-detail">${size}px</span>
+      </div>
+      <div class="type-specimen" style="font-family:var(--font-body);font-size:${size}px;line-height:1.3;">The quick brown fox jumps over the lazy dog</div>
+    </div>
+  `).join('');
+}
+
+// ─── RENDER: SPACING & BORDERS ────────────────────────────────────────────
+
+function renderSpacing(){
+  const max=120;
+  document.getElementById('spacing-scale').innerHTML=SIZES.map(({tok,px})=>`
+    <div class="spacing-row">
+      <div class="spacing-tok"><span class="chip" onclick="copyVal('${tok}',this)">${tok}</span></div>
+      <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:${Math.min(px/max*100,100)}%"></div></div>
+      <div class="spacing-val" onclick="copyVal('${px}px',this)">${px}px</div>
+    </div>
+  `).join('');
+}
+function renderRadii(){
+  document.getElementById('radius-grid').innerHTML=RADII.map(({tok,px,val})=>`
+    <div class="border-item">
+      <div class="radius-box" style="border-radius:${Math.min(px,40)}px;width:72px;height:72px;"></div>
+      <span class="chip" onclick="copyVal('${tok}',this)">${tok}</span>
+      <div class="border-val" onclick="copyVal('${val}',this)">${val}</div>
+    </div>
+  `).join('');
+}
+function renderBorders(){
+  document.getElementById('border-grid').innerHTML=BORDERS.map(({tok,px})=>`
+    <div class="border-item">
+      <div class="border-box" style="border:${px}px solid var(--text);border-radius:6px;width:72px;height:72px;"></div>
+      <span class="chip" onclick="copyVal('${tok}',this)">${tok}</span>
+      <div class="border-val" onclick="copyVal('${px}px',this)">${px}px</div>
+    </div>
+  `).join('');
+}
+
+// ─── THEME ────────────────────────────────────────────────────────────────
+
+function setTheme(mode){
+  document.documentElement.setAttribute('data-theme',mode);
+  document.getElementById('btn-light').classList.toggle('active',mode==='light');
+  document.getElementById('btn-dark').classList.toggle('active',mode==='dark');
+  renderSemGroups();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+
+renderSwatchGrid(PRIMARY,'swg-primary');
+renderSwatchGrid(SECONDARY,'swg-secondary');
+renderSwatchGrid(NEUTRAL,'swg-neutral');
+renderAlpha();
+renderSystemScales();
+renderDemos();
+renderModePreview();
+renderSemGroups();
+renderTypeScales();
+renderSpacing();
+renderRadii();
+renderBorders();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "breakpoint": {
+    "$type": "number",
+    "$value": 1440,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:8297:5192",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "TEXT_CONTENT",
+        "WIDTH_HEIGHT"
+      ],
+      "com.figma.isOverride": true
+    }
+  },
+  "container-max-width": {
+    "$type": "number",
+    "$value": 1280,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:8297:5191",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "TEXT_CONTENT",
+        "WIDTH_HEIGHT"
+      ],
+      "com.figma.isOverride": true
+    }
+  },
+  "container-padding": {
+    "$type": "number",
+    "$value": 48,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:8297:5188",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "TEXT_CONTENT",
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:007c164ae806da7341bf670dd3800dd44c692067/-1:-1",
+        "targetVariableName": "xl",
+        "targetVariableSetId": "VariableCollectionId:0e9e0b767d86c0d1ea02c3f028b9e774d557f566/-1:-1",
+        "targetVariableSetName": "spacing"
+      },
+      "com.figma.isOverride": true
+    }
+  },
+  "column-gap": {
+    "$type": "number",
+    "$value": 16,
+    "$extensions": {
+      "com.figma.variableId": "VariableID:8297:5190",
+      "com.figma.hiddenFromPublishing": true,
+      "com.figma.scopes": [
+        "TEXT_CONTENT",
+        "WIDTH_HEIGHT",
+        "GAP"
+      ],
+      "com.figma.aliasData": {
+        "targetVariableId": "VariableID:1ccbea8b143b1c5c577c2ad7e0abf30a728af047/-1:-1",
+        "targetVariableName": "sm",
+        "targetVariableSetId": "VariableCollectionId:0e9e0b767d86c0d1ea02c3f028b9e774d557f566/-1:-1",
+        "targetVariableSetName": "spacing"
+      },
+      "com.figma.isOverride": true
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "desktop-md"
+  }
+}

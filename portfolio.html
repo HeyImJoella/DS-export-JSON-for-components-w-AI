@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Joëlle Voogt — UX Designer specialising in user-centered digital products and e-commerce experiences. Based in Rotterdam, Netherlands.">
+  <title>Joëlle Voogt — UX Designer</title>
+  <link rel="stylesheet" href="tokens.css">
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <style>
+
+    /* ================================================================
+       RESET
+       ================================================================ */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-regular);
+      background: var(--surface-neutral-base);
+      color: var(--content-base);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+
+
+    /* ================================================================
+       LAYOUT
+       ================================================================ */
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(var(--spacing-sm), 5vw, var(--spacing-2xl));
+    }
+
+    .section-pad {
+      padding-top: clamp(80px, 10vw, 140px);
+      padding-bottom: clamp(80px, 10vw, 140px);
+    }
+
+
+    /* ================================================================
+       TYPOGRAPHY
+       ================================================================ */
+
+    .display {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(48px, 7.5vw, 96px);
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+    }
+
+    .heading-xl {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(36px, 4.5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .heading-lg {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(26px, 3vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .heading-md {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(20px, 2vw, 24px);
+      line-height: 1.2;
+    }
+
+    .body-xl {
+      font-size: clamp(18px, 1.5vw, 21px);
+      line-height: 1.65;
+      color: var(--content-1);
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--content-2);
+    }
+
+    .eyebrow-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--surface-primary-default);
+      flex-shrink: 0;
+    }
+
+
+    /* ================================================================
+       COMPONENTS
+       ================================================================ */
+
+    /* Tag */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 var(--spacing-xs);
+      border-radius: var(--radius-circular);
+      font-size: 12px;
+      font-weight: var(--font-weight-semibold);
+      white-space: nowrap;
+      border: 1px solid currentColor;
+    }
+
+    .tag--brand { color: var(--surface-primary-default); }
+    .tag--neutral { color: var(--content-2); border-color: var(--surface-neutral-2); }
+
+    /* ----------------------------------------------------------------
+       Button — 4 variants matching Figma design system
+       height: 44px (md), border-radius: --radius-md (8px)
+       ---------------------------------------------------------------- */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-2xs);
+      height: 44px;
+      padding: var(--spacing-2xs) var(--spacing-sm); /* 8px 16px */
+      border-radius: var(--radius-md);
+      font-family: var(--font-family-body);
+      font-size: var(--body-size-md);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.4;
+      cursor: pointer;
+      border: var(--border-width-0) solid transparent;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.15s, transform 0.15s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px var(--surface-neutral-base),
+        0 0 0 4px var(--color-brand-500-50);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      background: var(--surface-states-disabled-1);
+      border-color: var(--surface-states-disabled-2);
+      color: var(--content-component-states-disabled);
+      cursor: not-allowed;
+      transform: none;
+      pointer-events: none;
+    }
+
+    /* Primary — terracotta fill, no border */
+    .btn--primary {
+      background: var(--surface-primary-default);
+      border-width: 0;
+      color: var(--content-component-states-light);
+    }
+    .btn--primary:hover    { background: var(--surface-primary-hover); }
+    .btn--primary:active   { background: var(--surface-primary-pressed); }
+
+    /* Secondary — dark/near-black fill, no border */
+    .btn--secondary {
+      background: var(--surface-secondary-default);
+      border-width: 0;
+      color: var(--content-component-states-light);
+    }
+    .btn--secondary:hover  { background: var(--surface-secondary-hover); }
+    .btn--secondary:active { background: var(--surface-secondary-pressed); }
+
+    /* Ghost — surface-neutral-base fill, tertiary border, base text */
+    .btn--ghost {
+      background: var(--surface-ghost-default);
+      border-width: var(--border-width-sm);
+      border-color: var(--border-component-tertiary-default);
+      color: var(--content-base);
+    }
+    .btn--ghost:hover  { background: var(--surface-ghost-hover); }
+    .btn--ghost:active { background: var(--surface-ghost-pressed); }
+
+    /* Tertiary — neutral-2 fill, tertiary border, secondary text */
+    .btn--tertiary {
+      background: var(--surface-neutral-2);
+      border-width: var(--border-width-sm);
+      border-color: var(--border-component-tertiary-default);
+      color: var(--content-1);
+    }
+    .btn--tertiary:hover  { background: var(--surface-neutral-3); }
+    .btn--tertiary:active { background: var(--surface-neutral-3); }
+
+    /* Size modifier — sm (36px) */
+    .btn--sm {
+      height: 36px;
+      font-size: var(--body-size-sm);
+    }
+
+    /* Divider */
+    hr {
+      border: none;
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* ================================================================
+       NAV
+       ================================================================ */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface-neutral-base);
+      border-bottom: 1px solid var(--surface-neutral-2);
+      transition: box-shadow 0.2s;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 4px 24px 0 var(--color-neutral-1000-30);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav__logo {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--body-size-lg);
+      color: var(--content-base);
+      flex-shrink: 0;
+    }
+
+    .nav__logo span {
+      color: var(--surface-primary-default);
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .nav__links a:not(.btn) {
+      font-size: var(--body-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--content-1);
+      transition: color 0.15s;
+    }
+    .nav__links a:not(.btn):hover { color: var(--content-base); }
+
+    .nav__cta { margin-left: var(--spacing-sm); }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+    }
+
+
+    /* ================================================================
+       HERO
+       ================================================================ */
+
+    .hero {
+      padding-top: clamp(80px, 14vw, 180px);
+      padding-bottom: clamp(80px, 12vw, 160px);
+    }
+
+    .hero__eyebrow {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .hero__heading {
+      max-width: 16ch;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .hero__heading em {
+      font-style: normal;
+      color: var(--surface-primary-default);
+    }
+
+    .hero__body {
+      max-width: 54ch;
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      margin-bottom: clamp(60px, 10vw, 120px);
+    }
+
+    .hero__marquee {
+      border-top: 1px solid var(--surface-neutral-2);
+      padding-top: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2xl);
+      overflow: hidden;
+    }
+
+    .hero__marquee-label {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero__marquee-items {
+      display: flex;
+      gap: var(--spacing-xl);
+      flex-wrap: wrap;
+    }
+
+    .hero__marquee-item {
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--content-2);
+      white-space: nowrap;
+    }
+
+
+    /* ================================================================
+       EXPERTISE — WHAT I DO
+       ================================================================ */
+
+    .expertise { background: var(--surface-neutral-1); }
+
+    .expertise__header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-2xl);
+      align-items: end;
+      margin-bottom: clamp(48px, 6vw, 80px);
+    }
+
+    @media (max-width: 768px) {
+      .expertise__header { grid-template-columns: 1fr; }
+    }
+
+    .expertise__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+    @media (max-width: 900px) {
+      .expertise__list { grid-template-columns: 1fr; }
+    }
+
+    .expertise-item {
+      padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl) 0;
+      border-right: 1px solid var(--surface-neutral-2);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .expertise-item:last-child { border-right: none; }
+
+    @media (max-width: 900px) {
+      .expertise-item {
+        border-right: none;
+        border-bottom: 1px solid var(--surface-neutral-2);
+        padding: var(--spacing-lg) 0;
+      }
+      .expertise-item:last-child { border-bottom: none; }
+    }
+
+    .expertise-item__number {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.1em;
+      color: var(--content-2);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .expertise-item__icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--surface-neutral-2);
+      margin-bottom: var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--content-1);
+    }
+
+    .expertise-item__title {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(18px, 1.8vw, 22px);
+      margin-bottom: var(--spacing-xs);
+      color: var(--content-base);
+    }
+
+    .expertise-item__desc {
+      font-size: var(--body-size-sm);
+      color: var(--content-1);
+      line-height: 1.7;
+    }
+
+    .expertise-item__tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-3xs);
+      margin-top: var(--spacing-md);
+    }
+
+    @media (min-width: 901px) {
+      .expertise-item:not(:first-child) {
+        padding-left: var(--spacing-xl);
+      }
+    }
+
+
+    /* ================================================================
+       WORK — CASE STUDIES
+       ================================================================ */
+
+    .work__header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: var(--spacing-lg);
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    @media (max-width: 768px) {
+      .work__header { grid-template-columns: 1fr; }
+    }
+
+    .work__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+    }
+
+    .work__grid .work-card:first-child {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+      .work__grid { grid-template-columns: 1fr; }
+      .work__grid .work-card:first-child { grid-column: auto; }
+    }
+
+    .work-card {
+      background: var(--surface-neutral-1);
+      border: 1px solid var(--surface-neutral-2);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 56px 0 var(--color-neutral-1000-30);
+    }
+
+    .work-card__visual {
+      width: 100%;
+      aspect-ratio: 16 / 8;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Card 1 — E-commerce: warm terracotta gradient */
+    .work-card--1 .work-card__visual {
+      background: linear-gradient(135deg, var(--surface-primary-default) 0%, var(--color-brand-300) 100%);
+    }
+
+    /* Card 2 — Portal: neutral to warm */
+    .work-card--2 .work-card__visual {
+      background: linear-gradient(135deg, var(--surface-neutral-2) 0%, var(--surface-neutral-1) 100%);
+    }
+
+    /* Card 3 — Design system: dark */
+    .work-card--3 .work-card__visual {
+      background: var(--surface-neutral-inverse);
+    }
+
+    /* Fake UI wireframe inside card visuals */
+    .work-card__mock {
+      width: 68%;
+      max-width: 420px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    }
+
+    .work-card__mock-bar {
+      height: 40px;
+      background: var(--surface-neutral-base);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 8px;
+    }
+
+    .work-card__mock-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface-neutral-2);
+    }
+
+    .work-card__mock-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface-neutral-base);
+    }
+
+    .work-card__mock-line {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--surface-neutral-2);
+    }
+
+    .work-card__mock-line--sm { width: 60%; }
+    .work-card__mock-line--xs { width: 40%; }
+
+    .work-card__mock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .work-card__mock-block {
+      height: 48px;
+      border-radius: 6px;
+      background: var(--surface-neutral-1);
+    }
+
+    /* Dark mock for card 3 */
+    .work-card--3 .work-card__mock-bar { background: #1a1a18; }
+    .work-card--3 .work-card__mock-body { background: #1a1a18; }
+    .work-card--3 .work-card__mock-line { background: #2e2d2b; }
+    .work-card--3 .work-card__mock-block { background: #2e2d2b; }
+
+    .work-card__body {
+      padding: var(--spacing-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+      flex: 1;
+    }
+
+    .work-card__tags {
+      display: flex;
+      gap: var(--spacing-3xs);
+      flex-wrap: wrap;
+    }
+
+    .work-card__title {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(18px, 1.8vw, 22px);
+      line-height: 1.25;
+      color: var(--content-base);
+    }
+
+    .work-card__desc {
+      font-size: var(--body-size-sm);
+      line-height: 1.7;
+      color: var(--content-1);
+    }
+
+    .work-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--surface-primary-default);
+      margin-top: auto;
+      padding-top: var(--spacing-sm);
+      transition: gap 0.15s;
+    }
+    .work-card:hover .work-card__link { gap: 10px; }
+
+
+    /* ================================================================
+       ABOUT
+       ================================================================ */
+
+    .about { background: var(--surface-neutral-1); }
+
+    .about__inner {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: clamp(40px, 8vw, 120px);
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .about__inner { grid-template-columns: 1fr; }
+    }
+
+    .about__image-wrap {
+      position: sticky;
+      top: 80px;
+    }
+
+    .about__image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-xl);
+      background: var(--surface-neutral-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative abstract initials placeholder */
+    .about__image-initials {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-bold);
+      font-size: clamp(80px, 15vw, 140px);
+      color: var(--surface-neutral-base);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .about__image-accent {
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: var(--surface-primary-default);
+      opacity: 0.15;
+    }
+
+    .about__content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg);
+      padding-top: var(--spacing-sm);
+    }
+
+    .about__bio p {
+      font-size: clamp(var(--body-size-md), 1.2vw, var(--body-size-lg));
+      line-height: 1.75;
+      color: var(--content-1);
+    }
+
+    .about__bio p + p { margin-top: var(--spacing-md); }
+
+    .about__stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-sm);
+      padding-top: var(--spacing-lg);
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+    @media (max-width: 480px) {
+      .about__stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .about__stat-value {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(32px, 3.5vw, 44px);
+      line-height: 1;
+      color: var(--surface-primary-default);
+      margin-bottom: var(--spacing-3xs);
+    }
+
+    .about__stat-label {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      line-height: 1.4;
+    }
+
+    .about__interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-3xs);
+      padding-top: var(--spacing-md);
+    }
+
+
+    /* ================================================================
+       EXPERIENCE
+       ================================================================ */
+
+    .experience__timeline {
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: var(--spacing-xl);
+      padding: var(--spacing-xl) 0;
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+    .exp-item:last-child { border-bottom: 1px solid var(--surface-neutral-2); }
+
+    @media (max-width: 768px) {
+      .exp-item { grid-template-columns: 1fr; gap: var(--spacing-sm); }
+    }
+
+    .exp-item__meta { padding-top: 4px; }
+
+    .exp-item__period {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      margin-bottom: var(--spacing-3xs);
+    }
+
+    .exp-item__company {
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--surface-primary-default);
+    }
+
+    .exp-item__location {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      margin-top: 2px;
+    }
+
+    .exp-item__role {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(18px, 1.8vw, 22px);
+      color: var(--content-base);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .exp-item__desc {
+      font-size: var(--body-size-sm);
+      color: var(--content-1);
+      line-height: 1.75;
+    }
+
+    .exp-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-3xs);
+      margin-top: var(--spacing-sm);
+    }
+
+
+    /* ================================================================
+       SKILLS
+       ================================================================ */
+
+    .skills { background: var(--surface-neutral-1); }
+
+    .skills__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--spacing-sm);
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    .skill-card {
+      background: var(--surface-neutral-base);
+      border: 1px solid var(--surface-neutral-2);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-md);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--surface-primary-default);
+      transform: translateY(-2px);
+    }
+
+    .skill-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--surface-neutral-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--spacing-sm);
+      color: var(--content-1);
+    }
+
+    .skill-card__title {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--body-size-md);
+      margin-bottom: var(--spacing-4xs);
+    }
+
+    .skill-card__desc {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      line-height: 1.55;
+    }
+
+
+    /* ================================================================
+       EDUCATION & CERTS
+       ================================================================ */
+
+    .education__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--spacing-md);
+      margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    @media (max-width: 768px) {
+      .education__grid { grid-template-columns: 1fr; }
+    }
+
+    .edu-card {
+      background: var(--surface-neutral-1);
+      border: 1px solid var(--surface-neutral-2);
+      border-radius: var(--radius-xl);
+      padding: var(--spacing-lg);
+    }
+
+    .edu-card__type {
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--surface-primary-default);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .edu-card__title {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: clamp(17px, 1.5vw, 20px);
+      color: var(--content-base);
+      line-height: 1.3;
+      margin-bottom: var(--spacing-3xs);
+    }
+
+    .edu-card__school {
+      font-size: var(--body-size-md);
+      color: var(--content-1);
+      margin-bottom: 2px;
+    }
+
+    .edu-card__period {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .edu-card__desc {
+      font-size: var(--body-size-sm);
+      color: var(--content-1);
+      line-height: 1.7;
+      margin-top: var(--spacing-sm);
+      padding-top: var(--spacing-sm);
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+
+    /* ================================================================
+       CONTACT CTA
+       ================================================================ */
+
+    .contact {
+      text-align: center;
+      background: var(--surface-neutral-inverse);
+      color: var(--content-inverse);
+    }
+
+    .contact__eyebrow .eyebrow { color: var(--color-neutral-300); justify-content: center; }
+    .contact__eyebrow .eyebrow-dot { background: var(--surface-primary-default); }
+
+    .contact__heading {
+      max-width: 20ch;
+      margin: var(--spacing-lg) auto;
+      color: var(--content-inverse);
+    }
+
+    .contact__body {
+      max-width: 50ch;
+      margin: 0 auto var(--spacing-xl);
+      font-size: clamp(var(--body-size-md), 1.2vw, var(--body-size-lg));
+      line-height: 1.7;
+      color: var(--color-neutral-300);
+    }
+
+    .contact__actions {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+
+    .footer {
+      padding: var(--spacing-lg) 0;
+      border-top: 1px solid var(--surface-neutral-2);
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      flex-wrap: wrap;
+    }
+
+    .footer__copy {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .footer__links a {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      transition: color 0.15s;
+    }
+    .footer__links a:hover { color: var(--content-base); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       NAV
+       ================================================================ -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo">Joëlle<span>.</span></a>
+        <nav>
+          <ul class="nav__links">
+            <li><a href="#work">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact" class="btn btn--primary nav__cta">Let's talk</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================================================================
+       HERO
+       ================================================================ -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero__eyebrow eyebrow fade-in">
+        <span class="eyebrow-dot"></span>
+        UX Designer — Rotterdam, Netherlands
+      </div>
+
+      <h1 class="display hero__heading fade-in">
+        Designing products that feel <em>effortless.</em>
+      </h1>
+
+      <p class="body-xl hero__body fade-in">
+        I'm Joëlle Voogt — a UX designer who bridges the gap between user needs and business goals. I work across research, interaction design, and visual design to create digital experiences people actually enjoy using.
+      </p>
+
+      <div class="hero__actions fade-in">
+        <a href="#work" class="btn btn--primary">View my work</a>
+        <a href="#contact" class="btn btn--ghost">Get in touch</a>
+      </div>
+
+      <div class="hero__marquee fade-in">
+        <span class="hero__marquee-label">Expertise</span>
+        <div class="hero__marquee-items">
+          <span class="hero__marquee-item">User Research</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">Interaction Design</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">Visual Design</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">Prototyping</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">Design Systems</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">E-commerce UX</span>
+          <span class="hero__marquee-item">·</span>
+          <span class="hero__marquee-item">Figma</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       EXPERTISE
+       ================================================================ -->
+  <section class="expertise section-pad">
+    <div class="container">
+
+      <div class="expertise__header">
+        <div>
+          <div class="eyebrow expertise__eyebrow fade-in">
+            <span class="eyebrow-dot"></span>
+            What I do
+          </div>
+          <h2 class="heading-xl fade-in" style="margin-top: var(--spacing-sm);">
+            Three disciplines,<br>one coherent craft.
+          </h2>
+        </div>
+        <p class="body-xl fade-in" style="max-width: 44ch;">
+          Good UX design lives at the intersection of empathy, logic, and aesthetics. I bring all three together across every project I take on.
+        </p>
+      </div>
+
+      <div class="expertise__list">
+
+        <div class="expertise-item fade-in">
+          <div class="expertise-item__number">01</div>
+          <div class="expertise-item__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="expertise-item__title">User Research</h3>
+          <p class="expertise-item__desc">Uncovering real needs through interviews, usability testing, competitive analysis, and data synthesis. I turn observations into clear insights that drive design decisions.</p>
+          <div class="expertise-item__tools">
+            <span class="tag tag--neutral">Interviews</span>
+            <span class="tag tag--neutral">Usability Testing</span>
+            <span class="tag tag--neutral">Journey Mapping</span>
+          </div>
+        </div>
+
+        <div class="expertise-item fade-in">
+          <div class="expertise-item__number">02</div>
+          <div class="expertise-item__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>
+            </svg>
+          </div>
+          <h3 class="expertise-item__title">Interaction Design</h3>
+          <p class="expertise-item__desc">Crafting flows that guide users intuitively from point A to B. From information architecture to micro-interactions, I design systems that behave exactly as expected.</p>
+          <div class="expertise-item__tools">
+            <span class="tag tag--neutral">Wireframing</span>
+            <span class="tag tag--neutral">Prototyping</span>
+            <span class="tag tag--neutral">IA</span>
+          </div>
+        </div>
+
+        <div class="expertise-item fade-in">
+          <div class="expertise-item__number">03</div>
+          <div class="expertise-item__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="14.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M12 12h4M6.5 12V9"/>
+            </svg>
+          </div>
+          <h3 class="expertise-item__title">Visual Design</h3>
+          <p class="expertise-item__desc">Bringing structure and personality through typography, color, spacing, and component design. I build scalable design systems that stay consistent as products grow.</p>
+          <div class="expertise-item__tools">
+            <span class="tag tag--neutral">Figma</span>
+            <span class="tag tag--neutral">Design Systems</span>
+            <span class="tag tag--neutral">UI</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       WORK / CASE STUDIES
+       ================================================================ -->
+  <section class="section-pad" id="work">
+    <div class="container">
+
+      <div class="work__header">
+        <div>
+          <div class="eyebrow fade-in">
+            <span class="eyebrow-dot"></span>
+            Selected work
+          </div>
+          <h2 class="heading-xl fade-in" style="margin-top: var(--spacing-sm);">Case studies</h2>
+        </div>
+        <p class="body-xl fade-in" style="max-width: 42ch; color: var(--content-2);">
+          Projects available on request — reach out and I'll share the full details.
+        </p>
+      </div>
+
+      <div class="work__grid">
+
+        <!-- Case study 1 — hero card -->
+        <div class="work-card work-card--1 fade-in">
+          <div class="work-card__visual">
+            <div class="work-card__mock">
+              <div class="work-card__mock-bar">
+                <div class="work-card__mock-dot"></div>
+                <div class="work-card__mock-dot"></div>
+                <div class="work-card__mock-dot"></div>
+              </div>
+              <div class="work-card__mock-body">
+                <div class="work-card__mock-line"></div>
+                <div class="work-card__mock-line work-card__mock-line--sm"></div>
+                <div class="work-card__mock-grid">
+                  <div class="work-card__mock-block"></div>
+                  <div class="work-card__mock-block"></div>
+                  <div class="work-card__mock-block"></div>
+                </div>
+                <div class="work-card__mock-line work-card__mock-line--xs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__tags">
+              <span class="tag tag--brand">E-commerce</span>
+              <span class="tag tag--neutral">UX Research</span>
+              <span class="tag tag--neutral">Redesign</span>
+            </div>
+            <h3 class="work-card__title">End-to-end e-commerce platform redesign for a European retail brand</h3>
+            <p class="work-card__desc">Led discovery, synthesis, and interaction design for a full checkout and product discovery overhaul. Reduced cart abandonment and improved conversion through evidence-based UX improvements across mobile and desktop.</p>
+            <span class="work-card__link">
+              View case study
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case study 2 -->
+        <div class="work-card work-card--2 fade-in">
+          <div class="work-card__visual">
+            <div class="work-card__mock" style="width: 75%;">
+              <div class="work-card__mock-bar"></div>
+              <div class="work-card__mock-body">
+                <div class="work-card__mock-line"></div>
+                <div class="work-card__mock-line work-card__mock-line--sm"></div>
+                <div class="work-card__mock-line work-card__mock-line--xs"></div>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__tags">
+              <span class="tag tag--brand">B2B</span>
+              <span class="tag tag--neutral">Portal</span>
+              <span class="tag tag--neutral">Interaction Design</span>
+            </div>
+            <h3 class="work-card__title">B2B customer portal — simplifying complex order workflows</h3>
+            <p class="work-card__desc">Redesigned a business customer portal used daily by hundreds of buyers. Focused on reducing cognitive load through better IA, progressive disclosure, and a new order management flow.</p>
+            <span class="work-card__link">
+              View case study
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Case study 3 -->
+        <div class="work-card work-card--3 fade-in">
+          <div class="work-card__visual">
+            <div class="work-card__mock" style="width: 75%;">
+              <div class="work-card__mock-bar"></div>
+              <div class="work-card__mock-body">
+                <div class="work-card__mock-line"></div>
+                <div class="work-card__mock-grid">
+                  <div class="work-card__mock-block"></div>
+                  <div class="work-card__mock-block"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__body">
+            <div class="work-card__tags">
+              <span class="tag tag--brand">Design System</span>
+              <span class="tag tag--neutral">Visual Design</span>
+              <span class="tag tag--neutral">Figma</span>
+            </div>
+            <h3 class="work-card__title">Design system foundation — scalable components for a digital agency</h3>
+            <p class="work-card__desc">Built a shared component library and design token system that gave our team a consistent visual language across multiple client projects, cutting design-to-dev handoff time significantly.</p>
+            <span class="work-card__link">
+              View case study
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       ABOUT
+       ================================================================ -->
+  <section class="about section-pad" id="about">
+    <div class="container">
+      <div class="about__inner">
+
+        <div class="about__image-wrap fade-in">
+          <div class="about__image">
+            <span class="about__image-initials">JV</span>
+            <div class="about__image-accent"></div>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <div class="eyebrow fade-in">
+            <span class="eyebrow-dot"></span>
+            About me
+          </div>
+
+          <h2 class="heading-xl fade-in">
+            Curious by nature,<br>deliberate by design.
+          </h2>
+
+          <div class="about__bio fade-in">
+            <p>
+              I'm a UX designer based in Rotterdam with a background in Communication and Multimedia Design. Since graduating in 2021, I've been working at Youwe — a global digital commerce agency — where I design user experiences for e-commerce platforms and digital products across a range of industries.
+            </p>
+            <p>
+              My process is rooted in curiosity. I start every project by asking the right questions: Who are the users? What are they actually trying to do? Where does the current experience fall short? From there I move through research, ideation, and iterative prototyping until the answer feels obvious.
+            </p>
+            <p>
+              Outside of design, I care deeply about community — I've volunteered as a first responder, led communications committees, and managed communities for nonprofits. Design, for me, has always been about creating a better world.
+            </p>
+          </div>
+
+          <div class="about__stats fade-in">
+            <div>
+              <div class="about__stat-value">4+</div>
+              <div class="about__stat-label">Years of experience</div>
+            </div>
+            <div>
+              <div class="about__stat-value">20+</div>
+              <div class="about__stat-label">Projects delivered</div>
+            </div>
+            <div>
+              <div class="about__stat-value">2</div>
+              <div class="about__stat-label">Languages spoken</div>
+            </div>
+          </div>
+
+          <div class="about__interests fade-in">
+            <span class="tag tag--neutral">Brain &amp; Behaviour</span>
+            <span class="tag tag--neutral">Cognitive Psychology</span>
+            <span class="tag tag--neutral">AI in Design</span>
+            <span class="tag tag--neutral">Accessibility</span>
+            <span class="tag tag--neutral">Typography</span>
+            <span class="tag tag--neutral">E-commerce</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       EXPERIENCE
+       ================================================================ -->
+  <section class="section-pad" id="experience">
+    <div class="container">
+
+      <div class="eyebrow fade-in">
+        <span class="eyebrow-dot"></span>
+        Experience
+      </div>
+      <h2 class="heading-xl fade-in" style="margin-top: var(--spacing-sm); max-width: 20ch;">
+        Where I've worked and what I've learned.
+      </h2>
+
+      <div class="experience__timeline">
+
+        <div class="exp-item fade-in">
+          <div class="exp-item__meta">
+            <div class="exp-item__period">2021 — Present</div>
+            <div class="exp-item__company">Youwe</div>
+            <div class="exp-item__location">Rotterdam, NL</div>
+          </div>
+          <div>
+            <h3 class="exp-item__role">UX Designer</h3>
+            <p class="exp-item__desc">
+              Designing user experiences for e-commerce platforms and digital products at a leading global digital commerce agency. Working across the full design process — from user research and discovery to interaction design, prototyping, and design handoff. Collaborating closely with strategists, developers, and clients across retail, fashion, and B2B sectors.
+            </p>
+            <div class="exp-item__tags">
+              <span class="tag tag--neutral">UX Research</span>
+              <span class="tag tag--neutral">Figma</span>
+              <span class="tag tag--neutral">E-commerce</span>
+              <span class="tag tag--neutral">Prototyping</span>
+              <span class="tag tag--neutral">Design Systems</span>
+              <span class="tag tag--neutral">Salesforce Commerce</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item fade-in">
+          <div class="exp-item__meta">
+            <div class="exp-item__period">2018 — 2019</div>
+            <div class="exp-item__company">Studievereniging SIM</div>
+            <div class="exp-item__location">The Hague, NL</div>
+          </div>
+          <div>
+            <h3 class="exp-item__role">Communications Committee Chair</h3>
+            <p class="exp-item__desc">
+              Led the communications committee for the student association, managing brand identity, content strategy, and visual communications. Developed skills in stakeholder communication, team coordination, and design for non-commercial contexts.
+            </p>
+            <div class="exp-item__tags">
+              <span class="tag tag--neutral">Leadership</span>
+              <span class="tag tag--neutral">Brand</span>
+              <span class="tag tag--neutral">Communications</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item fade-in">
+          <div class="exp-item__meta">
+            <div class="exp-item__period">2018 — 2021</div>
+            <div class="exp-item__company">Stichting Haag Uit</div>
+            <div class="exp-item__location">The Hague, NL</div>
+          </div>
+          <div>
+            <h3 class="exp-item__role">Volunteer — Multiple Leadership Roles</h3>
+            <p class="exp-item__desc">
+              Held multiple leadership positions at this nonprofit, contributing to community events, communications, and operations. Developed a strong foundation in empathetic communication, community building, and working with diverse stakeholders.
+            </p>
+            <div class="exp-item__tags">
+              <span class="tag tag--neutral">Volunteer</span>
+              <span class="tag tag--neutral">Community</span>
+              <span class="tag tag--neutral">Leadership</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       SKILLS
+       ================================================================ -->
+  <section class="skills section-pad">
+    <div class="container">
+
+      <div class="eyebrow fade-in">
+        <span class="eyebrow-dot"></span>
+        Toolkit
+      </div>
+      <h2 class="heading-xl fade-in" style="margin-top: var(--spacing-sm);">Skills &amp; tools</h2>
+
+      <div class="skills__grid">
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Figma</div>
+          <div class="skill-card__desc">Design, prototyping, components, auto layout, and collaborative workflows.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">User Research</div>
+          <div class="skill-card__desc">Interviews, surveys, usability testing, and affinity mapping to surface real insights.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Wireframing</div>
+          <div class="skill-card__desc">Rapid ideation and low-to-high fidelity wireframes to test concepts fast.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Interaction Design</div>
+          <div class="skill-card__desc">Flows, micro-interactions, and state design that make interfaces feel alive.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Design Systems</div>
+          <div class="skill-card__desc">Scalable component libraries, design tokens, and documentation for teams.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Visual Design</div>
+          <div class="skill-card__desc">Typography, colour, hierarchy, and visual storytelling that communicates clearly.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">Accessibility</div>
+          <div class="skill-card__desc">WCAG standards, inclusive design principles, and accessible component patterns.</div>
+        </div>
+
+        <div class="skill-card fade-in">
+          <div class="skill-card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+          </div>
+          <div class="skill-card__title">HTML &amp; CSS</div>
+          <div class="skill-card__desc">Programming fundamentals for tighter collaboration with development teams.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       EDUCATION & CERTIFICATIONS
+       ================================================================ -->
+  <section class="section-pad">
+    <div class="container">
+
+      <div class="eyebrow fade-in">
+        <span class="eyebrow-dot"></span>
+        Credentials
+      </div>
+      <h2 class="heading-xl fade-in" style="margin-top: var(--spacing-sm);">Education &amp; certifications</h2>
+
+      <div class="education__grid">
+
+        <div class="edu-card fade-in">
+          <div class="edu-card__type">Bachelor's Degree</div>
+          <h3 class="edu-card__title">Communication and Multimedia Design</h3>
+          <div class="edu-card__school">De Haagse Hogeschool · The Hague University of Applied Sciences</div>
+          <div class="edu-card__period">2017 — 2021 · The Hague, NL</div>
+          <p class="edu-card__desc">
+            Four-year programme focused on interaction design, UX design, visual design, and programming fundamentals. Member of the Education Committee. Graduated with a specialisation in UX and interaction design.
+          </p>
+        </div>
+
+        <div class="edu-card fade-in">
+          <div class="edu-card__type">Certification</div>
+          <h3 class="edu-card__title">The Brain and Technology: Brain Science in Interface Design</h3>
+          <div class="edu-card__school">Interaction Design Foundation (IxDF)</div>
+          <div class="edu-card__period">October 2024</div>
+          <p class="edu-card__desc">
+            Advanced course exploring the cognitive and neurological principles behind effective interface design — covering attention, memory, decision-making, and how brain science shapes user experience.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       CONTACT CTA
+       ================================================================ -->
+  <section class="contact section-pad" id="contact">
+    <div class="container">
+
+      <div class="contact__eyebrow fade-in">
+        <div class="eyebrow" style="justify-content: center;">
+          <span class="eyebrow-dot"></span>
+          Let's connect
+        </div>
+      </div>
+
+      <h2 class="heading-xl contact__heading fade-in">
+        Have a project in mind? Let's talk.
+      </h2>
+
+      <p class="contact__body fade-in">
+        Whether you're looking to redesign a product, conduct user research, or build a design system from scratch — I'd love to hear about what you're working on.
+      </p>
+
+      <div class="contact__actions fade-in">
+        <a href="mailto:hello@joellevoogt.com" class="btn btn--primary">Send me an email</a>
+        <a href="https://www.linkedin.com/in/joelle-voogt/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__copy">© 2025 Joëlle Voogt. Designed with care.</span>
+        <ul class="footer__links">
+          <li><a href="https://www.linkedin.com/in/joelle-voogt/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       SCRIPTS
+       ================================================================ -->
+  <script>
+    // Nav scroll shadow
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 16);
+    }, { passive: true });
+
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    fadeEls.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,2506 @@
+{
+  "surface": {
+    "surface": {
+      "neutral": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1882352977991104,
+              0.1882352977991104,
+              0.18039216101169586
+            ],
+            "alpha": 1,
+            "hex": "#30302E"
+          },
+          "$description": "Generic surface color, 1 shade closer to inverse",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7084:9700",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:481f549cf5593b338b2c4df9f68b9def098c9cff/-1:-1",
+              "targetVariableName": "color/neutral/900",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2549019753932953,
+              0.239215686917305,
+              0.21568627655506134
+            ],
+            "alpha": 1,
+            "hex": "#413D37"
+          },
+          "$description": "Generic surface color, 2 shades closer to inverse",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7066:5288",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+              "targetVariableName": "color/neutral/800",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Generic surface color, 3 shades closer to inverse",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7332:5018",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "base": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.14901961386203766,
+              0.14901961386203766,
+              0.1411764770746231
+            ],
+            "alpha": 1,
+            "hex": "#262624"
+          },
+          "$description": "Your generic, most common surface color",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7066:5287",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ff78184872dc6cfed1e1f490c18913edca038f85/-1:-1",
+              "targetVariableName": "color/neutral/950",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "inverse": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9803921580314636,
+              0.9764705896377563,
+              0.9607843160629272
+            ],
+            "alpha": 1,
+            "hex": "#FAF9F5"
+          },
+          "$description": "The inverse of your generic base surface color",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7066:5354",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:94e1d3e7420ee0253a9b7a4ae19b8a9fa6f4cbf5/-1:-1",
+              "targetVariableName": "color/neutral/50",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "primary": {
+        "1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.11372549086809158,
+              0.0470588244497776,
+              0.027450980618596077
+            ],
+            "alpha": 1,
+            "hex": "#1D0C07"
+          },
+          "$description": "A surface color related to the primary brand color palette, closest to your generic base surface color",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7074:5405",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:4626b9abc84dc4b2482833a33923a6ec4bfd768f/-1:-1",
+              "targetVariableName": "color/brand/950",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.16470588743686676,
+              0.06666667014360428,
+              0.03529411926865578
+            ],
+            "alpha": 1,
+            "hex": "#2A1109"
+          },
+          "$description": "A surface color related to the primary brand color palette, second closest to your generic base surface color",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7496:8634",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:5398670f80f7e810a3272f16976cdc8c7ead3a01/-1:-1",
+              "targetVariableName": "color/brand/900",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647058844566345,
+              0.8666666746139526,
+              0.8352941274642944
+            ],
+            "alpha": 1,
+            "hex": "#F6DDD5"
+          },
+          "$description": "A surface color related to the primary brand color palette, third closest to your generic base surface color",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7074:5406",
+            "com.figma.scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:b0dc4517e4d66ec1e2ed5f6a4d3b86be40f22fae/-1:-1",
+              "targetVariableName": "color/brand/100",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "component": {
+        "primary": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8509804010391235,
+                0.46666666865348816,
+                0.34117648005485535
+              ],
+              "alpha": 1,
+              "hex": "#D97757"
+            },
+            "$description": "Default state surface color for components using the primary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5292",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:e0b629b02e6f9b0791932d681e31937d82be4ba8/-1:-1",
+                "targetVariableName": "color/brand/400",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.7882353067398071,
+                0.3921568691730499,
+                0.25882354378700256
+              ],
+              "alpha": 1,
+              "hex": "#C96442"
+            },
+            "$description": "Hover state surface color for components using the primary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5293",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:5fd1b1a746687db16d1fe2a0ccf07931c2899a53/-1:-1",
+                "targetVariableName": "color/brand/500",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6509804129600525,
+                0.27450981736183167,
+                0.14901961386203766
+              ],
+              "alpha": 1,
+              "hex": "#A64626"
+            },
+            "$description": "Pressed state surface color for components using the primary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5294",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:73a3f32549b5025e24ffbdfc3cb7011cf9642a83/-1:-1",
+                "targetVariableName": "color/brand/600",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "focussed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.8509804010391235,
+                0.46666666865348816,
+                0.34117648005485535
+              ],
+              "alpha": 1,
+              "hex": "#D97757"
+            },
+            "$description": "Focussed state surface color for components using the primary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6295",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:e0b629b02e6f9b0791932d681e31937d82be4ba8/-1:-1",
+                "targetVariableName": "color/brand/400",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        },
+        "neutral": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9803921580314636,
+                0.9764705896377563,
+                0.9607843160629272
+              ],
+              "alpha": 1,
+              "hex": "#FAF9F5"
+            },
+            "$description": "Default state surface color used in components using the secondary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5299",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:94e1d3e7420ee0253a9b7a4ae19b8a9fa6f4cbf5/-1:-1",
+                "targetVariableName": "color/neutral/50",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9607843160629272,
+                0.95686274766922,
+                0.929411768913269
+              ],
+              "alpha": 1,
+              "hex": "#F5F4ED"
+            },
+            "$description": "Hover state surface color used in components using the secondary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5300",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:9cdb46d3a8a6d0b623d6dbf0803535dd050566da/-1:-1",
+                "targetVariableName": "color/neutral/100",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9607843160629272,
+                0.95686274766922,
+                0.929411768913269
+              ],
+              "alpha": 1,
+              "hex": "#F5F4ED"
+            },
+            "$description": "Pressed state surface color used in components using the secondary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5301",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:9cdb46d3a8a6d0b623d6dbf0803535dd050566da/-1:-1",
+                "targetVariableName": "color/neutral/100",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "focussed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9803921580314636,
+                0.9764705896377563,
+                0.9607843160629272
+              ],
+              "alpha": 1,
+              "hex": "#FAF9F5"
+            },
+            "$description": "Focussed state surface color used in components using the secondary brand palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6296",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:94e1d3e7420ee0253a9b7a4ae19b8a9fa6f4cbf5/-1:-1",
+                "targetVariableName": "color/neutral/50",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        },
+        "ghost": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.14901961386203766,
+                0.14901961386203766,
+                0.1411764770746231
+              ],
+              "alpha": 1,
+              "hex": "#262624"
+            },
+            "$description": "Default state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6237",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ff78184872dc6cfed1e1f490c18913edca038f85/-1:-1",
+                "targetVariableName": "color/neutral/950",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784313753247261,
+                0.0784313753247261,
+                0.07450980693101883
+              ],
+              "alpha": 1,
+              "hex": "#141413"
+            },
+            "$description": "Hover state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6238",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ffd7fe782168e96440ecac5a4cbc8c4c73e405c5/-1:-1",
+                "targetVariableName": "color/neutral/1000",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784313753247261,
+                0.0784313753247261,
+                0.07450980693101883
+              ],
+              "alpha": 1,
+              "hex": "#141413"
+            },
+            "$description": "Pressed state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6239",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ffd7fe782168e96440ecac5a4cbc8c4c73e405c5/-1:-1",
+                "targetVariableName": "color/neutral/1000",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "focussed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.14901961386203766,
+                0.14901961386203766,
+                0.1411764770746231
+              ],
+              "alpha": 1,
+              "hex": "#262624"
+            },
+            "$description": "Focussed state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:14529:6297",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ff78184872dc6cfed1e1f490c18913edca038f85/-1:-1",
+                "targetVariableName": "color/neutral/950",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        },
+        "tertiary": {
+          "default": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2549019753932953,
+                0.239215686917305,
+                0.21568627655506134
+              ],
+              "alpha": 1,
+              "hex": "#413D37"
+            },
+            "$description": "Default state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18520:5458",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+                "targetVariableName": "color/neutral/800",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1882352977991104,
+                0.1882352977991104,
+                0.18039216101169586
+              ],
+              "alpha": 1,
+              "hex": "#30302E"
+            },
+            "$description": "Hover state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18520:5459",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:481f549cf5593b338b2c4df9f68b9def098c9cff/-1:-1",
+                "targetVariableName": "color/neutral/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0784313753247261,
+                0.0784313753247261,
+                0.07450980693101883
+              ],
+              "alpha": 1,
+              "hex": "#141413"
+            },
+            "$description": "Pressed state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18520:5460",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ffd7fe782168e96440ecac5a4cbc8c4c73e405c5/-1:-1",
+                "targetVariableName": "color/neutral/1000",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "focussed": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2549019753932953,
+                0.239215686917305,
+                0.21568627655506134
+              ],
+              "alpha": 1,
+              "hex": "#413D37"
+            },
+            "$description": "Focussed state surface color used in components using the neutral palette",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18520:5461",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+                "targetVariableName": "color/neutral/800",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        },
+        "system": {
+          "danger": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.886274516582489,
+                0.47058823704719543,
+                0.47058823704719543
+              ],
+              "alpha": 1,
+              "hex": "#E27878"
+            },
+            "$description": "Surface color for error tags",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8220:7476",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:6b943ecf39f8f8eac9eccbe82760c36ab68e4dae/-1:-1",
+                "targetVariableName": "color/system/red/300",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                0.658823549747467,
+                0.3607843220233917
+              ],
+              "alpha": 1,
+              "hex": "#FFA85C"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18511:6527",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ab8864ecb313eaf18db6c4f033d12ee42c5e0c8a/-1:-1",
+                "targetVariableName": "color/system/orange/300",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "caution": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.9098039269447327,
+                0.8313725590705872,
+                0.658823549747467
+              ],
+              "alpha": 1,
+              "hex": "#E8D4A8"
+            },
+            "$description": "Surface color for promotional tags",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7328:4988",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:3053ab9b39179439b971eb0df6d8c3ec6cfa7d42/-1:-1",
+                "targetVariableName": "color/system/yellow/200",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.5529412031173706,
+                0.7607843279838562,
+                0.3803921639919281
+              ],
+              "alpha": 1,
+              "hex": "#8DC261"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18511:6526",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:9c5a5ae24ccdd56c6f02473aabd98123c397b072/-1:-1",
+                "targetVariableName": "color/system/green/300",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "info": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.4745098054409027,
+                0.6666666865348816,
+                0.8941176533699036
+              ],
+              "alpha": 1,
+              "hex": "#79AAE4"
+            },
+            "$description": "Surface color for info tags",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8220:7475",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:4db9ad4e6a8895c2d928c72afb86667ce9e91e17/-1:-1",
+                "targetVariableName": "color/system/blue/300",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        },
+        "states": {
+          "disabled-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2549019753932953,
+                0.239215686917305,
+                0.21568627655506134
+              ],
+              "alpha": 1,
+              "hex": "#413D37"
+            },
+            "$description": "Surface color for disabled components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:7066:5296",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+                "targetVariableName": "color/neutral/800",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "disabled-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.3137255012989044,
+                0.29411765933036804,
+                0.2666666805744171
+              ],
+              "alpha": 1,
+              "hex": "#504B44"
+            },
+            "$description": "An additional surface color for disabled components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8326:8598",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+                "targetVariableName": "color/neutral/700",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "info": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0470588244497776,
+                0.11764705926179886,
+                0.21176470816135406
+              ],
+              "alpha": 1,
+              "hex": "#0C1E36"
+            },
+            "$description": "Surface color for informational components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8323:8557",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:a59461631cae3ed7a52c76eee8a674334a74fa9e/-1:-1",
+                "targetVariableName": "color/system/blue/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "danger": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.21568627655506134,
+                0.05098039284348488,
+                0.05098039284348488
+              ],
+              "alpha": 1,
+              "hex": "#370D0D"
+            },
+            "$description": "Surface color for error components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8323:8558",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:399b846290cc1c42124c26b9c0702ccaa17686bf/-1:-1",
+                "targetVariableName": "color/system/red/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.05098039284348488,
+                0.13333334028720856,
+                0.0313725508749485
+              ],
+              "alpha": 1,
+              "hex": "#0D2208"
+            },
+            "$description": "Surface color for success components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8323:8559",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:5224d4e2dc045345e00704d6b6e644aea69b1819/-1:-1",
+                "targetVariableName": "color/system/green/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.16470588743686676,
+                0.062745101749897,
+                0.007843137718737125
+              ],
+              "alpha": 1,
+              "hex": "#2A1002"
+            },
+            "$description": "Surface color for warning components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8323:8560",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:d9c31c11504a9df0934d8be96a62af3bf5b2abe7/-1:-1",
+                "targetVariableName": "color/system/orange/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "caution": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.14901961386203766,
+                0.11372549086809158,
+                0.0313725508749485
+              ],
+              "alpha": 1,
+              "hex": "#261D08"
+            },
+            "$description": "Surface color for warning components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:18523:1490",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:7965cae8dd9041b8b0b627c639ce4b1a244678ee/-1:-1",
+                "targetVariableName": "color/system/yellow/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "tint-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 0.5,
+              "hex": "#FFFFFF"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8326:8600",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:20afc515d99ab1f28929a439150ba0a71cede35f/-1:-1",
+                "targetVariableName": "color/neutral/0-50",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "tint-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                1,
+                1,
+                1
+              ],
+              "alpha": 0.30000001192092896,
+              "hex": "#FFFFFF"
+            },
+            "$extensions": {
+              "com.figma.variableId": "VariableID:8326:8603",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:a85783dc4fec069da69e3320afb20df41a4e5a27/-1:-1",
+                "targetVariableName": "color/neutral/0-30",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "skeleton-1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.1882352977991104,
+                0.1882352977991104,
+                0.18039216101169586
+              ],
+              "alpha": 1,
+              "hex": "#30302E"
+            },
+            "$description": "Surface color for skeleton components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:15819:8539",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:481f549cf5593b338b2c4df9f68b9def098c9cff/-1:-1",
+                "targetVariableName": "color/neutral/900",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          },
+          "skeleton-2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.2549019753932953,
+                0.239215686917305,
+                0.21568627655506134
+              ],
+              "alpha": 1,
+              "hex": "#413D37"
+            },
+            "$description": "Higher contrast surface color for skeleton components",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:15819:8540",
+              "com.figma.hiddenFromPublishing": true,
+              "com.figma.scopes": [
+                "FRAME_FILL"
+              ],
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+                "targetVariableName": "color/neutral/800",
+                "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+                "targetVariableSetName": ":primitives"
+              },
+              "com.figma.isOverride": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "content": {
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9176470637321472,
+            0.8980392217636108,
+            0.8705882430076599
+          ],
+          "alpha": 1,
+          "hex": "#EAE5DE"
+        },
+        "$description": "1 shade closer to inverse",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7066:5290",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:b1f736d8ab9eb7226b8245f28d70daf25c9e35ba/-1:-1",
+            "targetVariableName": "color/neutral/200",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7450980544090271,
+            0.7254902124404907,
+            0.6901960968971252
+          ],
+          "alpha": 1,
+          "hex": "#BEB9B0"
+        },
+        "$description": "2 shades closer to inverse",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7085:9702",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:341ced9d6da7992795cc144e01787e8eb16c134f/-1:-1",
+            "targetVariableName": "color/neutral/300",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "base": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#FFFFFF"
+        },
+        "$description": "Your base content color. Used for foreground elements such as text and icons.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7066:5289",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:046d10c94b40d91b1b5e198daac1fd9181c4cf02/-1:-1",
+            "targetVariableName": "color/neutral/0",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784313753247261,
+            0.0784313753247261,
+            0.07450980693101883
+          ],
+          "alpha": 1,
+          "hex": "#141413"
+        },
+        "$description": "The inverse of your base content color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7066:5291",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:ffd7fe782168e96440ecac5a4cbc8c4c73e405c5/-1:-1",
+            "targetVariableName": "color/neutral/1000",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8509804010391235,
+            0.46666666865348816,
+            0.34117648005485535
+          ],
+          "alpha": 1,
+          "hex": "#D97757"
+        },
+        "$description": "Your brand content color. Used for foreground elements such as text and icons.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7074:5407",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:e0b629b02e6f9b0791932d681e31937d82be4ba8/-1:-1",
+            "targetVariableName": "color/brand/400",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.19607843458652496,
+            0.4000000059604645,
+            0.6784313917160034
+          ],
+          "alpha": 1,
+          "hex": "#3266AD"
+        },
+        "$description": "Your color for link content",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8182:5799",
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:7e83f28946c30c9579c994789d75bb18d6da6960/-1:-1",
+            "targetVariableName": "color/system/blue/500",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      }
+    },
+    "component": {
+      "states": {
+        "required": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886274516582489,
+              0.47058823704719543,
+              0.47058823704719543
+            ],
+            "alpha": 1,
+            "hex": "#E27878"
+          },
+          "$description": "Content color for 'required' identifiers such as the asterisk (*) on form fields",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8296:4975",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:6b943ecf39f8f8eac9eccbe82760c36ab68e4dae/-1:-1",
+              "targetVariableName": "color/system/red/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886274516582489,
+              0.47058823704719543,
+              0.47058823704719543
+            ],
+            "alpha": 1,
+            "hex": "#E27878"
+          },
+          "$description": "Content color for error messaging within components, such as text within an error toaster",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8251:4833",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:6b943ecf39f8f8eac9eccbe82760c36ab68e4dae/-1:-1",
+              "targetVariableName": "color/system/red/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.658823549747467,
+              0.3607843220233917
+            ],
+            "alpha": 1,
+            "hex": "#FFA85C"
+          },
+          "$description": "Content color for warning messaging within components, such as text within an warning toaster",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8251:4834",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ab8864ecb313eaf18db6c4f033d12ee42c5e0c8a/-1:-1",
+              "targetVariableName": "color/system/orange/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "caution": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9098039269447327,
+              0.8313725590705872,
+              0.658823549747467
+            ],
+            "alpha": 1,
+            "hex": "#E8D4A8"
+          },
+          "$description": "Content color for warning messaging within components, such as text within an warning toaster",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18523:1491",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:3053ab9b39179439b971eb0df6d8c3ec6cfa7d42/-1:-1",
+              "targetVariableName": "color/system/yellow/200",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5529412031173706,
+              0.7607843279838562,
+              0.3803921639919281
+            ],
+            "alpha": 1,
+            "hex": "#8DC261"
+          },
+          "$description": "Content color for success messaging within components, such as text within an success toaster",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8251:4835",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:9c5a5ae24ccdd56c6f02473aabd98123c397b072/-1:-1",
+              "targetVariableName": "color/system/green/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4745098054409027,
+              0.6666666865348816,
+              0.8941176533699036
+            ],
+            "alpha": 1,
+            "hex": "#79AAE4"
+          },
+          "$description": "Content color for info messaging within components, such as text within an info toaster",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8251:4836",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:4db9ad4e6a8895c2d928c72afb86667ce9e91e17/-1:-1",
+              "targetVariableName": "color/system/blue/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "placeholder": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3764705955982208,
+              0.35686275362968445,
+              0.32549020648002625
+            ],
+            "alpha": 1,
+            "hex": "#605B53"
+          },
+          "$description": "Content color for placeholder content, such as placeholders in form fields",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8304:7570",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:2a73a7e85f582738ffad98e5f30a93110fe45df2/-1:-1",
+              "targetVariableName": "color/neutral/600",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1882352977991104,
+              0.1882352977991104,
+              0.18039216101169586
+            ],
+            "alpha": 1,
+            "hex": "#30302E"
+          },
+          "$description": "Content color for disabled elements, such as the inner text of a disabled button",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7066:5297",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:481f549cf5593b338b2c4df9f68b9def098c9cff/-1:-1",
+              "targetVariableName": "color/neutral/900",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0784313753247261,
+              0.0784313753247261,
+              0.07450980693101883
+            ],
+            "alpha": 1,
+            "hex": "#141413"
+          },
+          "$description": "A dark content color to use on lighter surfaced components like tags",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8317:8534",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ffd7fe782168e96440ecac5a4cbc8c4c73e405c5/-1:-1",
+              "targetVariableName": "color/neutral/1000",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 1,
+            "hex": "#FFFFFF"
+          },
+          "$description": "A light content color to use on darker surfaced components like tags",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8317:8533",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "SHAPE_FILL",
+              "TEXT_FILL"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:046d10c94b40d91b1b5e198daac1fd9181c4cf02/-1:-1",
+              "targetVariableName": "color/neutral/0",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      }
+    }
+  },
+  "border": {
+    "neutral": {
+      "1": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.14901961386203766,
+            0.14901961386203766,
+            0.1411764770746231
+          ],
+          "alpha": 1,
+          "hex": "#262624"
+        },
+        "$description": "Generic border color, closest to the base surface color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7068:5365",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:ff78184872dc6cfed1e1f490c18913edca038f85/-1:-1",
+            "targetVariableName": "color/neutral/950",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "2": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2549019753932953,
+            0.239215686917305,
+            0.21568627655506134
+          ],
+          "alpha": 1,
+          "hex": "#413D37"
+        },
+        "$description": "Generic border color, second closest to the base surface color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8265:6188",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:ec0b0114e2bd78aa33960412944987e8bfaa3141/-1:-1",
+            "targetVariableName": "color/neutral/800",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "3": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4313725531101227,
+            0.4117647111415863,
+            0.3764705955982208
+          ],
+          "alpha": 1,
+          "hex": "#6E6960"
+        },
+        "$description": "Generic border color, third closest to the base surface color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7068:5366",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:9b0e2e8646f23761a5f70ec0145b8d51576c4d64/-1:-1",
+            "targetVariableName": "color/neutral/500",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "4": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9176470637321472,
+            0.8980392217636108,
+            0.8705882430076599
+          ],
+          "alpha": 1,
+          "hex": "#EAE5DE"
+        },
+        "$description": "Generic border color, fourth closest to the base surface color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7068:5367",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:b1f736d8ab9eb7226b8245f28d70daf25c9e35ba/-1:-1",
+            "targetVariableName": "color/neutral/200",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "5": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9803921580314636,
+            0.9764705896377563,
+            0.9607843160629272
+          ],
+          "alpha": 1,
+          "hex": "#FAF9F5"
+        },
+        "$description": "Generic border color, fifth closest to the base surface color",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7068:5368",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:94e1d3e7420ee0253a9b7a4ae19b8a9fa6f4cbf5/-1:-1",
+            "targetVariableName": "color/neutral/50",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      }
+    },
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8509804010391235,
+            0.46666666865348816,
+            0.34117648005485535
+          ],
+          "alpha": 1,
+          "hex": "#D97757"
+        },
+        "$description": "Border color using the primary brand color palette",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7068:5370",
+          "com.figma.scopes": [
+            "STROKE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:e0b629b02e6f9b0791932d681e31937d82be4ba8/-1:-1",
+            "targetVariableName": "color/brand/400",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      }
+    },
+    "component": {
+      "states": {
+        "disabled": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9176470637321472,
+              0.8980392217636108,
+              0.8705882430076599
+            ],
+            "alpha": 1,
+            "hex": "#EAE5DE"
+          },
+          "$description": "Border color for disabled components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7066:5298",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:b1f736d8ab9eb7226b8245f28d70daf25c9e35ba/-1:-1",
+              "targetVariableName": "color/neutral/200",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.886274516582489,
+              0.47058823704719543,
+              0.47058823704719543
+            ],
+            "alpha": 1,
+            "hex": "#E27878"
+          },
+          "$description": "Border color for error related components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7068:5404",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:6b943ecf39f8f8eac9eccbe82760c36ab68e4dae/-1:-1",
+              "targetVariableName": "color/system/red/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.658823549747467,
+              0.3607843220233917
+            ],
+            "alpha": 1,
+            "hex": "#FFA85C"
+          },
+          "$description": "Border color for warning based components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8322:8555",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ab8864ecb313eaf18db6c4f033d12ee42c5e0c8a/-1:-1",
+              "targetVariableName": "color/system/orange/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "caution": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8313725590705872,
+              0.6823529601097107,
+              0.40784314274787903
+            ],
+            "alpha": 1,
+            "hex": "#D4AE68"
+          },
+          "$description": "Border color for error related components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18523:1492",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:3df86a7696f8d18228e3e3f500d0a3d114643e58/-1:-1",
+              "targetVariableName": "color/system/yellow/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5529412031173706,
+              0.7607843279838562,
+              0.3803921639919281
+            ],
+            "alpha": 1,
+            "hex": "#8DC261"
+          },
+          "$description": "Border color for success related components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8304:7569",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:9c5a5ae24ccdd56c6f02473aabd98123c397b072/-1:-1",
+              "targetVariableName": "color/system/green/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6627451181411743,
+              0.7843137383460999,
+              0.9333333373069763
+            ],
+            "alpha": 1,
+            "hex": "#A9C8EE"
+          },
+          "$description": "Border color for information based components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:8322:8556",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:682dff71c7cb80d57b18cf0762929511e93a8827/-1:-1",
+              "targetVariableName": "color/system/blue/200",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "focus": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9803921580314636,
+              0.9764705896377563,
+              0.9607843160629272
+            ],
+            "alpha": 1,
+            "hex": "#FAF9F5"
+          },
+          "$description": "Border color for focused components",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:7068:5403",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:94e1d3e7420ee0253a9b7a4ae19b8a9fa6f4cbf5/-1:-1",
+              "targetVariableName": "color/neutral/50",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "primary": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7882353067398071,
+              0.3921568691730499,
+              0.25882354378700256
+            ],
+            "alpha": 1,
+            "hex": "#C96442"
+          },
+          "$description": "Default state border color for components using the secondary brand palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6243",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:5fd1b1a746687db16d1fe2a0ccf07931c2899a53/-1:-1",
+              "targetVariableName": "color/brand/500",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8509804010391235,
+              0.46666666865348816,
+              0.34117648005485535
+            ],
+            "alpha": 1,
+            "hex": "#D97757"
+          },
+          "$description": "Hover state border color for components using the secondary brand palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6244",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:e0b629b02e6f9b0791932d681e31937d82be4ba8/-1:-1",
+              "targetVariableName": "color/brand/400",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8901960849761963,
+              0.6039215922355652,
+              0.5098039507865906
+            ],
+            "alpha": 1,
+            "hex": "#E39A82"
+          },
+          "$description": "Pressed state border color for components using the secondary brand palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6245",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:ff7f70d7726804de82ee6ce5ef8add212a6d9609/-1:-1",
+              "targetVariableName": "color/brand/300",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "neutral": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4313725531101227,
+              0.4117647111415863,
+              0.3764705955982208
+            ],
+            "alpha": 1,
+            "hex": "#6E6960"
+          },
+          "$description": "Default state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6246",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:9b0e2e8646f23761a5f70ec0145b8d51576c4d64/-1:-1",
+              "targetVariableName": "color/neutral/500",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4313725531101227,
+              0.4117647111415863,
+              0.3764705955982208
+            ],
+            "alpha": 1,
+            "hex": "#6E6960"
+          },
+          "$description": "Hover state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6247",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:9b0e2e8646f23761a5f70ec0145b8d51576c4d64/-1:-1",
+              "targetVariableName": "color/neutral/500",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4313725531101227,
+              0.4117647111415863,
+              0.3764705955982208
+            ],
+            "alpha": 1,
+            "hex": "#6E6960"
+          },
+          "$description": "Pressed state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:14529:6248",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:9b0e2e8646f23761a5f70ec0145b8d51576c4d64/-1:-1",
+              "targetVariableName": "color/neutral/500",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "ghost": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Default state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18533:4143",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Hover state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18533:4144",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Pressed state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18533:4145",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      },
+      "tertiary": {
+        "default": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Default state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18519:21719",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Hover state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18519:21720",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137255012989044,
+              0.29411765933036804,
+              0.2666666805744171
+            ],
+            "alpha": 1,
+            "hex": "#504B44"
+          },
+          "$description": "Pressed state border color used in components using the neutral palette",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:18519:21721",
+            "com.figma.hiddenFromPublishing": true,
+            "com.figma.scopes": [
+              "STROKE"
+            ],
+            "com.figma.aliasData": {
+              "targetVariableId": "VariableID:61f027f901d649213cb5d09b503036ee3fda6488/-1:-1",
+              "targetVariableName": "color/neutral/700",
+              "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+              "targetVariableSetName": ":primitives"
+            },
+            "com.figma.isOverride": true
+          }
+        }
+      }
+    }
+  },
+  "effect": {
+    "focus-inner-ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.04675434157252312,
+          0.05156709998846054,
+          0.05477560684084892
+        ],
+        "alpha": 0.5,
+        "hex": "#0C0D0E"
+      },
+      "$description": "Color used for drop shadow effects",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:18519:24504",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:6b43d78d3675bd1b5a062fb36492071a60191a2d/-1:-1",
+          "targetVariableName": "color/neutral/1000-50",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    },
+    "focus-primary": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8901960849761963,
+          0.6039215922355652,
+          0.5098039507865906
+        ],
+        "alpha": 0.30000001192092896,
+        "hex": "#E39A82"
+      },
+      "$description": "Color used for the focus outline effect",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:8220:6689",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:bec3519266864772c0e10b38f6c0dfd3f361afce/-1:-1",
+          "targetVariableName": "color/brand/alpha-300-50",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    },
+    "focus-neutral": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.30000001192092896,
+        "hex": "#FFFFFF"
+      },
+      "$description": "Color used for the focus outline effect",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:18519:21064",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:a85783dc4fec069da69e3320afb20df41a4e5a27/-1:-1",
+          "targetVariableName": "color/neutral/0-30",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    },
+    "error": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.886274516582489,
+          0.47058823704719543,
+          0.47058823704719543
+        ],
+        "alpha": 0.5,
+        "hex": "#E27878"
+      },
+      "$description": "Color used for the error outline effect",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:8220:6691",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:15b772e0ff75375caff780d8d557c09dde2372f9/-1:-1",
+          "targetVariableName": "color/system/red/300-50",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    },
+    "hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.04675434157252312,
+          0.05156709998846054,
+          0.05477560684084892
+        ],
+        "alpha": 0.10000000149011612,
+        "hex": "#0C0D0E"
+      },
+      "$description": "Color used for the outline effect used on hover states on some small elements",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:10835:8677",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:417f28dd6a7c265019d5ffc6c6db1b7c2039fe8c/-1:-1",
+          "targetVariableName": "color/neutral/1000-10",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    },
+    "drop": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.04675434157252312,
+          0.05156709998846054,
+          0.05477560684084892
+        ],
+        "alpha": 0.30000001192092896,
+        "hex": "#0C0D0E"
+      },
+      "$description": "Color used for drop shadow effects",
+      "$extensions": {
+        "com.figma.variableId": "VariableID:10835:8678",
+        "com.figma.scopes": [
+          "EFFECT_COLOR"
+        ],
+        "com.figma.aliasData": {
+          "targetVariableId": "VariableID:4525ec44c4283cd9eb54c8db332bfbc7c879c950/-1:-1",
+          "targetVariableName": "color/neutral/1000-30",
+          "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+          "targetVariableSetName": ":primitives"
+        },
+        "com.figma.isOverride": true
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "dark"
+  }
+}

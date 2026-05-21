@@ -1,0 +1,188 @@
+/* ==========================================================================
+   MCP Design System — Button Component
+   Requires: tokens.css (linked before this file)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   BASE — shared layout, typography, and transition
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2xs);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.4;
+  cursor: pointer;
+  border: var(--border-width-sm) solid transparent;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--border-component-states-focus),
+    0 0 0 4px var(--color-brand-500-50);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  pointer-events: none;
+  background: var(--surface-states-disabled-1);
+  border-color: var(--border-component-states-disabled);
+  color: var(--content-component-states-disabled);
+}
+
+
+/* --------------------------------------------------------------------------
+   SIZES
+   -------------------------------------------------------------------------- */
+
+.btn--md {
+  height: 44px;
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  font-size: var(--body-size-md);
+}
+
+.btn--sm {
+  height: 36px;
+  padding: var(--spacing-3xs) var(--spacing-xs);
+  font-size: var(--body-size-sm);
+}
+
+
+/* --------------------------------------------------------------------------
+   VARIANT — Primary
+   -------------------------------------------------------------------------- */
+
+.btn--primary {
+  background: var(--surface-primary-default);
+  border-color: transparent;
+  color: var(--content-component-states-light);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--surface-primary-hover);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--surface-primary-pressed);
+}
+
+.btn--primary:focus-visible {
+  background: var(--surface-primary-focussed);
+}
+
+
+/* --------------------------------------------------------------------------
+   VARIANT — Secondary
+   -------------------------------------------------------------------------- */
+
+.btn--secondary {
+  background: var(--surface-secondary-default);
+  border-color: transparent;
+  color: var(--content-component-states-light);
+}
+
+/* In dark mode secondary bg flips to light — override text to dark */
+[data-theme="dark"] .btn--secondary,
+[data-theme="dark"] .btn--secondary:hover:not(:disabled),
+[data-theme="dark"] .btn--secondary:active:not(:disabled),
+[data-theme="dark"] .btn--secondary:focus-visible {
+  color: var(--content-component-states-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn--secondary,
+  :root:not([data-theme="light"]) .btn--secondary:hover:not(:disabled),
+  :root:not([data-theme="light"]) .btn--secondary:active:not(:disabled),
+  :root:not([data-theme="light"]) .btn--secondary:focus-visible {
+    color: var(--content-component-states-dark);
+  }
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--surface-secondary-hover);
+}
+
+.btn--secondary:active:not(:disabled) {
+  background: var(--surface-secondary-pressed);
+}
+
+.btn--secondary:focus-visible {
+  background: var(--surface-secondary-focussed);
+}
+
+
+/* --------------------------------------------------------------------------
+   VARIANT — Ghost
+   -------------------------------------------------------------------------- */
+
+.btn--ghost {
+  background: var(--surface-ghost-default);
+  border-color: var(--border-component-neutral-default);
+  color: var(--content-base);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--surface-ghost-hover);
+}
+
+.btn--ghost:active:not(:disabled) {
+  background: var(--surface-ghost-pressed);
+}
+
+.btn--ghost:focus-visible {
+  background: var(--surface-ghost-focussed);
+}
+
+
+/* --------------------------------------------------------------------------
+   VARIANT — Tertiary
+   -------------------------------------------------------------------------- */
+
+.btn--tertiary {
+  background: var(--surface-neutral-2);
+  border-color: var(--border-component-tertiary-default);
+  color: var(--content-1);
+}
+
+.btn--tertiary:hover:not(:disabled) {
+  background: var(--surface-neutral-3);
+}
+
+.btn--tertiary:active:not(:disabled) {
+  background: var(--surface-neutral-3);
+}
+
+.btn--tertiary:focus-visible {
+  background: var(--surface-neutral-2);
+}
+
+
+/* --------------------------------------------------------------------------
+   MODIFIER — Icon-only (circular)
+   Combine with a variant and size: .btn.btn--icon.btn--ghost.btn--md
+   -------------------------------------------------------------------------- */
+
+.btn--icon {
+  border-radius: var(--radius-circular);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.btn--icon.btn--md {
+  width: 44px;
+}
+
+.btn--icon.btn--sm {
+  width: 36px;
+}

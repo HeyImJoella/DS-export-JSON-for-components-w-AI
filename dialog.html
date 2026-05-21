@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Dialog — MCP Design System</title>
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+
+    /* ================================================================
+       PAGE RESET & DEMO SCAFFOLD
+       ================================================================ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--surface-neutral-1);
+      font-family: var(--font-family-body);
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+      align-items: flex-start;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .demo-label {
+      font-family: var(--font-family-body);
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--content-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+
+    /* ================================================================
+       DIALOG COMPONENT
+       ================================================================ */
+
+    .dialog {
+      background: var(--surface-neutral-base);
+      border-radius: var(--radius-sm);
+      box-shadow: 0px 6px 32px 0px var(--color-neutral-1000-30);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--spacing-md);
+      /* Default: Desktop L, no buttons */
+      width: 800px;
+      padding: var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+    }
+
+    /* When button row is present, bottom padding matches top */
+    .dialog--with-buttons {
+      padding-bottom: var(--spacing-md);
+    }
+
+    /* Size modifiers */
+    .dialog--desktop-l  { width: 800px; }
+    .dialog--desktop-m  { width: 600px; }
+
+    .dialog--mobile-l,
+    .dialog--mobile-m {
+      padding: var(--spacing-md);
+    }
+
+    .dialog--mobile-l { width: 359px; }
+    .dialog--mobile-m { width: 343px; }
+
+
+    /* ----------------------------------------------------------------
+       Heading Row
+       ---------------------------------------------------------------- */
+
+    .dialog__heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Heading + optional icon group */
+    .dialog__heading-group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs); /* 12px */
+      flex: 1;
+      min-width: 0;
+    }
+
+    .dialog__icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .dialog__heading {
+      font-family: var(--font-family-heading);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--heading-size-sm); /* 20px */
+      line-height: 1.1;
+      color: var(--content-base);
+      flex: 1;
+    }
+
+    /* When heading stands alone (no icon group wrapping it) */
+    .dialog__heading-row > .dialog__heading {
+      flex: 1;
+    }
+
+
+    /* ----------------------------------------------------------------
+       Close Button
+       ---------------------------------------------------------------- */
+
+    .dialog__close {
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 180px;
+      background: var(--surface-ghost-default);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: var(--content-base);
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .dialog__close:hover {
+      background: var(--surface-ghost-hover);
+    }
+
+    .dialog__close:focus-visible {
+      outline: 2px solid var(--border-brand-primary);
+      outline-offset: 2px;
+    }
+
+
+    /* ----------------------------------------------------------------
+       Divider
+       ---------------------------------------------------------------- */
+
+    .dialog__divider {
+      width: 100%;
+      height: 0;
+      border: none;
+      border-top: 1px solid var(--border-neutral-2);
+    }
+
+
+    /* ----------------------------------------------------------------
+       Body
+       ---------------------------------------------------------------- */
+
+    .dialog__body {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .dialog__body-primary {
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--body-size-lg); /* 18px */
+      line-height: 1.4;
+      color: var(--content-base);
+    }
+
+    .dialog__body-secondary {
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-regular);
+      font-size: var(--body-size-md); /* 16px */
+      line-height: 1.4;
+      color: var(--content-1); /* #413D37 */
+    }
+
+
+    /* ----------------------------------------------------------------
+       Action Row
+       ---------------------------------------------------------------- */
+
+    .dialog__actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: var(--spacing-2xs); /* 8px */
+      width: 100%;
+    }
+
+    /* Mobile: stack buttons — action on top, cancel below */
+    .dialog--mobile-l .dialog__actions,
+    .dialog--mobile-m .dialog__actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+
+    /* ----------------------------------------------------------------
+       Buttons
+       ---------------------------------------------------------------- */
+
+    .btn {
+      font-family: var(--font-family-body);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--body-size-md); /* 16px */
+      line-height: 1.4;
+      border-radius: var(--radius-md); /* 8px */
+      padding: var(--spacing-2xs) var(--spacing-sm); /* 8px 16px */
+      height: 44px;
+      cursor: pointer;
+      border-width: var(--border-width-sm); /* 1px */
+      border-style: solid;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--border-brand-primary);
+      outline-offset: 2px;
+    }
+
+    /* Ghost / Cancel */
+    .btn--ghost {
+      background: var(--surface-ghost-default);
+      border-color: var(--border-component-neutral-default);
+      color: var(--content-base);
+    }
+
+    .btn--ghost:hover {
+      background: var(--surface-ghost-hover);
+    }
+
+    /* Primary / Action */
+    .btn--primary {
+      background: var(--surface-primary-default);
+      border-color: var(--surface-primary-default);
+      color: var(--content-component-states-light);
+    }
+
+    .btn--primary:hover {
+      background: var(--surface-primary-hover);
+      border-color: var(--surface-primary-hover);
+    }
+
+    /* Mobile buttons: full width, 40px tall */
+    .dialog--mobile-l .btn,
+    .dialog--mobile-m .btn {
+      height: 40px;
+      width: 100%;
+    }
+
+
+    /* ================================================================
+       BACKDROP (modal context overlay)
+       ================================================================ */
+
+    .dialog-backdrop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-neutral-500-50);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-2xl);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       VARIANT 1 — Default (no icon, no buttons) — Desktop L
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">Default — Desktop L</p>
+    <div class="dialog dialog--desktop-l"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-1-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-1-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       VARIANT 2 — + Icon — Desktop L
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">+ Icon — Desktop L</p>
+    <div class="dialog dialog--desktop-l"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-2-heading">
+
+      <div class="dialog__heading-row">
+        <div class="dialog__heading-group">
+          <!-- Error / alert icon -->
+          <svg class="dialog__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1zm0 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+                  fill="var(--surface-primary-default)"/>
+          </svg>
+          <h2 class="dialog__heading" id="dialog-2-heading">Dialog Heading</h2>
+        </div>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       VARIANT 3 — + Buttons — Desktop L
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">+ Buttons — Desktop L</p>
+    <div class="dialog dialog--desktop-l dialog--with-buttons"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-3-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-3-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost">Cancel</button>
+        <button class="btn btn--primary">Action</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       VARIANT 4 — + Icon & Buttons — Desktop L
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">+ Icon &amp; Buttons — Desktop L</p>
+    <div class="dialog dialog--desktop-l dialog--with-buttons"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-4-heading">
+
+      <div class="dialog__heading-row">
+        <div class="dialog__heading-group">
+          <svg class="dialog__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1zm0 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+                  fill="var(--surface-primary-default)"/>
+          </svg>
+          <h2 class="dialog__heading" id="dialog-4-heading">Dialog Heading</h2>
+        </div>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost">Cancel</button>
+        <button class="btn btn--primary">Action</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       DESKTOP M VARIANTS
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">Default — Desktop M</p>
+    <div class="dialog dialog--desktop-m"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-5-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-5-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="demo-row">
+    <p class="demo-label">+ Buttons — Desktop M</p>
+    <div class="dialog dialog--desktop-m dialog--with-buttons"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-6-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-6-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost">Cancel</button>
+        <button class="btn btn--primary">Action</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       MOBILE VARIANTS
+       ================================================================ -->
+  <div class="demo-row">
+    <p class="demo-label">Default — Mobile L (359px)</p>
+    <div class="dialog dialog--mobile-l"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-7-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-7-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="demo-row">
+    <p class="demo-label">+ Buttons — Mobile L (stacked)</p>
+    <div class="dialog dialog--mobile-l dialog--with-buttons"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-8-heading">
+
+      <div class="dialog__heading-row">
+        <h2 class="dialog__heading" id="dialog-8-heading">Dialog Heading</h2>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+      <!-- Mobile: Action on top, Cancel below -->
+      <div class="dialog__actions">
+        <button class="btn btn--primary">Action</button>
+        <button class="btn btn--ghost">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="demo-row">
+    <p class="demo-label">+ Icon &amp; Buttons — Mobile M (343px, stacked)</p>
+    <div class="dialog dialog--mobile-m dialog--with-buttons"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-9-heading">
+
+      <div class="dialog__heading-row">
+        <div class="dialog__heading-group">
+          <svg class="dialog__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1zm0 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+                  fill="var(--surface-primary-default)"/>
+          </svg>
+          <h2 class="dialog__heading" id="dialog-9-heading">Dialog Heading</h2>
+        </div>
+        <button class="dialog__close" aria-label="Close dialog">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <hr class="dialog__divider" role="separator">
+
+      <div class="dialog__body">
+        <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+        <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--primary">Action</button>
+        <button class="btn btn--ghost">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ================================================================
+       MODAL WITH BACKDROP (contextual usage example)
+       ================================================================ -->
+  <div class="demo-row" style="width: 100%; max-width: 900px;">
+    <p class="demo-label">With Backdrop — Desktop M</p>
+    <div class="dialog-backdrop">
+      <div class="dialog dialog--desktop-m dialog--with-buttons"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="dialog-10-heading">
+
+        <div class="dialog__heading-row">
+          <div class="dialog__heading-group">
+            <svg class="dialog__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 5a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1zm0 9.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"
+                    fill="var(--surface-primary-default)"/>
+            </svg>
+            <h2 class="dialog__heading" id="dialog-10-heading">Dialog Heading</h2>
+          </div>
+          <button class="dialog__close" aria-label="Close dialog">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <hr class="dialog__divider" role="separator">
+
+        <div class="dialog__body">
+          <p class="dialog__body-primary">Alert dialogs are pop-ups that give the user feedback about an action they are about to take, or provide awareness around an issue.</p>
+          <p class="dialog__body-secondary">They interrupt the users workflow and disable the rest of the screen, and therefore should be used sparingly. Use a toaster or inline notification for less disruptive messaging, ie: for non-critical interactions.</p>
+        </div>
+
+        <div class="dialog__actions">
+          <button class="btn btn--ghost">Cancel</button>
+          <button class="btn btn--primary">Action</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

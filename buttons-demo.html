@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Button Component — MCP Design System</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="buttons.css">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-family-body);
+      font-size: var(--body-size-md);
+      background: var(--surface-neutral-base);
+      color: var(--content-base);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      padding: var(--spacing-2xl) var(--spacing-lg);
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .page-header h1 {
+      font-family: var(--font-family-heading);
+      font-size: var(--heading-size-md);
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.1;
+      margin-bottom: var(--spacing-3xs);
+    }
+
+    .page-header p {
+      color: var(--content-2);
+      font-size: var(--body-size-sm);
+    }
+
+    /* ── Theme toggle ── */
+    .theme-toggle {
+      position: fixed;
+      top: var(--spacing-sm);
+      right: var(--spacing-sm);
+      display: flex;
+      gap: var(--spacing-2xs);
+      z-index: 100;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    .section-title {
+      font-family: var(--font-family-body);
+      font-size: var(--body-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--content-2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--spacing-sm);
+      padding-bottom: var(--spacing-3xs);
+      border-bottom: var(--border-width-sm) solid var(--border-neutral-2);
+    }
+
+    /* ── Grid ── */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 80px repeat(5, auto) repeat(2, auto);
+      gap: var(--spacing-sm) var(--spacing-md);
+      align-items: center;
+    }
+
+    .col-label {
+      font-size: var(--body-size-sm);
+      color: var(--content-2);
+      font-weight: var(--font-weight-medium);
+      justify-self: end;
+      padding-right: var(--spacing-2xs);
+    }
+
+    .col-header {
+      font-size: var(--body-size-xs);
+      color: var(--content-2);
+      font-weight: var(--font-weight-medium);
+      text-align: center;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: var(--border-neutral-2);
+      margin: var(--spacing-xl) 0;
+    }
+
+    /* ── Icon demo row ── */
+    .icon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+      align-items: center;
+    }
+
+    .icon-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-3xs);
+      align-items: center;
+    }
+
+    .icon-group-label {
+      font-size: var(--body-size-xs);
+      color: var(--content-2);
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Theme switcher -->
+  <div class="theme-toggle">
+    <button class="btn btn--ghost btn--sm" onclick="document.documentElement.setAttribute('data-theme','light')">Light</button>
+    <button class="btn btn--ghost btn--sm" onclick="document.documentElement.setAttribute('data-theme','dark')">Dark</button>
+    <button class="btn btn--ghost btn--sm" onclick="document.documentElement.removeAttribute('data-theme')">System</button>
+  </div>
+
+  <div class="page-header">
+    <h1>Button</h1>
+    <p>Buttons trigger actions or navigate users to new locations.</p>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       MD SIZE
+       ══════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-title">md — 44px</div>
+
+    <div class="btn-grid">
+
+      <!-- Column headers -->
+      <div></div>
+      <div class="col-header">Default</div>
+      <div class="col-header">Hovered</div>
+      <div class="col-header">Pressed</div>
+      <div class="col-header">Focussed</div>
+      <div class="col-header">Disabled</div>
+      <div class="col-header">Icon md</div>
+      <div class="col-header">Icon sm</div>
+
+      <!-- Primary -->
+      <div class="col-label">primary</div>
+      <button class="btn btn--primary btn--md">Default</button>
+      <button class="btn btn--primary btn--md" style="background:var(--surface-primary-hover)">Hovered</button>
+      <button class="btn btn--primary btn--md" style="background:var(--surface-primary-pressed)">Pressed</button>
+      <button class="btn btn--primary btn--md" style="background:var(--surface-primary-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--primary btn--md" disabled>Disabled</button>
+      <button class="btn btn--primary btn--icon btn--md" aria-label="Arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn btn--primary btn--icon btn--sm" aria-label="Arrow">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Secondary -->
+      <div class="col-label">secondary</div>
+      <button class="btn btn--secondary btn--md">Default</button>
+      <button class="btn btn--secondary btn--md" style="background:var(--surface-secondary-hover)">Hovered</button>
+      <button class="btn btn--secondary btn--md" style="background:var(--surface-secondary-pressed)">Pressed</button>
+      <button class="btn btn--secondary btn--md" style="background:var(--surface-secondary-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--secondary btn--md" disabled>Disabled</button>
+      <button class="btn btn--secondary btn--icon btn--md" aria-label="Arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn btn--secondary btn--icon btn--sm" aria-label="Arrow">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- Ghost -->
+      <div class="col-label">ghost</div>
+      <button class="btn btn--ghost btn--md">Default</button>
+      <button class="btn btn--ghost btn--md" style="background:var(--surface-ghost-hover)">Hovered</button>
+      <button class="btn btn--ghost btn--md" style="background:var(--surface-ghost-pressed)">Pressed</button>
+      <button class="btn btn--ghost btn--md" style="background:var(--surface-ghost-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--ghost btn--md" disabled>Disabled</button>
+      <button class="btn btn--ghost btn--icon btn--md" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="btn btn--ghost btn--icon btn--sm" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+
+      <!-- Tertiary -->
+      <div class="col-label">tertiary</div>
+      <button class="btn btn--tertiary btn--md">Default</button>
+      <button class="btn btn--tertiary btn--md" style="background:var(--surface-neutral-3)">Hovered</button>
+      <button class="btn btn--tertiary btn--md" style="background:var(--surface-neutral-3)">Pressed</button>
+      <button class="btn btn--tertiary btn--md" style="background:var(--surface-neutral-2);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--tertiary btn--md" disabled>Disabled</button>
+      <button class="btn btn--tertiary btn--icon btn--md" aria-label="Add">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <button class="btn btn--tertiary btn--icon btn--sm" aria-label="Add">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       SM SIZE
+       ══════════════════════════════════════ -->
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">sm — 36px</div>
+
+    <div class="btn-grid" style="grid-template-columns: 80px repeat(5, auto);">
+
+      <!-- Column headers -->
+      <div></div>
+      <div class="col-header">Default</div>
+      <div class="col-header">Hovered</div>
+      <div class="col-header">Pressed</div>
+      <div class="col-header">Focussed</div>
+      <div class="col-header">Disabled</div>
+
+      <!-- Primary sm -->
+      <div class="col-label">primary</div>
+      <button class="btn btn--primary btn--sm">Default</button>
+      <button class="btn btn--primary btn--sm" style="background:var(--surface-primary-hover)">Hovered</button>
+      <button class="btn btn--primary btn--sm" style="background:var(--surface-primary-pressed)">Pressed</button>
+      <button class="btn btn--primary btn--sm" style="background:var(--surface-primary-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--primary btn--sm" disabled>Disabled</button>
+
+      <!-- Secondary sm -->
+      <div class="col-label">secondary</div>
+      <button class="btn btn--secondary btn--sm">Default</button>
+      <button class="btn btn--secondary btn--sm" style="background:var(--surface-secondary-hover)">Hovered</button>
+      <button class="btn btn--secondary btn--sm" style="background:var(--surface-secondary-pressed)">Pressed</button>
+      <button class="btn btn--secondary btn--sm" style="background:var(--surface-secondary-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--secondary btn--sm" disabled>Disabled</button>
+
+      <!-- Ghost sm -->
+      <div class="col-label">ghost</div>
+      <button class="btn btn--ghost btn--sm">Default</button>
+      <button class="btn btn--ghost btn--sm" style="background:var(--surface-ghost-hover)">Hovered</button>
+      <button class="btn btn--ghost btn--sm" style="background:var(--surface-ghost-pressed)">Pressed</button>
+      <button class="btn btn--ghost btn--sm" style="background:var(--surface-ghost-focussed);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--ghost btn--sm" disabled>Disabled</button>
+
+      <!-- Tertiary sm -->
+      <div class="col-label">tertiary</div>
+      <button class="btn btn--tertiary btn--sm">Default</button>
+      <button class="btn btn--tertiary btn--sm" style="background:var(--surface-neutral-3)">Hovered</button>
+      <button class="btn btn--tertiary btn--sm" style="background:var(--surface-neutral-3)">Pressed</button>
+      <button class="btn btn--tertiary btn--sm" style="background:var(--surface-neutral-2);box-shadow:0 0 0 2px var(--border-component-states-focus),0 0 0 4px var(--color-brand-500-50)">Focussed</button>
+      <button class="btn btn--tertiary btn--sm" disabled>Disabled</button>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       ICON BUTTONS — all variants
+       ══════════════════════════════════════ -->
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Icon buttons — circular</div>
+    <div class="icon-row">
+
+      <div class="icon-group">
+        <button class="btn btn--primary btn--icon btn--md" aria-label="Arrow right">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="icon-group-label">primary md</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--primary btn--icon btn--sm" aria-label="Arrow right">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="icon-group-label">primary sm</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--secondary btn--icon btn--md" aria-label="Arrow right">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="icon-group-label">secondary md</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--secondary btn--icon btn--sm" aria-label="Arrow right">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="icon-group-label">secondary sm</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--ghost btn--icon btn--md" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="icon-group-label">ghost md</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--ghost btn--icon btn--sm" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="icon-group-label">ghost sm</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--tertiary btn--icon btn--md" aria-label="Add">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="icon-group-label">tertiary md</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--tertiary btn--icon btn--sm" aria-label="Add">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="icon-group-label">tertiary sm</span>
+      </div>
+
+      <div class="icon-group">
+        <button class="btn btn--ghost btn--icon btn--md" disabled aria-label="Disabled">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <span class="icon-group-label">disabled</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════
+       BUTTONS WITH ICONS + LABEL
+       ══════════════════════════════════════ -->
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">Label + icon</div>
+    <div class="icon-row">
+
+      <button class="btn btn--primary btn--md">
+        Get started
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="btn btn--secondary btn--md">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        New item
+      </button>
+
+      <button class="btn btn--ghost btn--md">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zm0 3v3l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Schedule
+      </button>
+
+      <button class="btn btn--tertiary btn--sm">
+        UX &amp; UI Design
+      </button>
+
+      <button class="btn btn--primary btn--sm">
+        Save
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8l4 4 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+    </div>
+  </div>
+
+</body>
+</html>

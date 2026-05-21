@@ -1,0 +1,200 @@
+{
+  "body": {
+    "size": {
+      "lg": {
+        "$type": "number",
+        "$value": 18,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6070",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:56a7b12ed44fabed12ebc272ba87759721f1f0e7/-1:-1",
+            "targetVariableName": "font/size/18",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "md": {
+        "$type": "number",
+        "$value": 16,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6069",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:8b7242c4a6f4cfa4e41184146379be881c56a72c/-1:-1",
+            "targetVariableName": "font/size/16",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 14,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6068",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:a2f1fa7429c7524015d7d4b9937a6112da3991ee/-1:-1",
+            "targetVariableName": "font/size/14",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "xs": {
+        "$type": "number",
+        "$value": 12,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6067",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:cf995de6d4c59fe2b0457f8fd9fae7736c0ef8c7/-1:-1",
+            "targetVariableName": "font/size/12",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      }
+    }
+  },
+  "heading": {
+    "size": {
+      "3xl": {
+        "$type": "number",
+        "$value": 80,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8182:6094",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:091cacf2cf52bb363bf84414a81e31d1234e64c6/-1:-1",
+            "targetVariableName": "font/size/80",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "2xl": {
+        "$type": "number",
+        "$value": 64,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8182:6093",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:e2db2c4d9902b7dd7249772cbbe139f41dda868e/-1:-1",
+            "targetVariableName": "font/size/64",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "xl": {
+        "$type": "number",
+        "$value": 52,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8182:6092",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:955df2beef9e59df691539e2936e45d6acbfa95d/-1:-1",
+            "targetVariableName": "font/size/52",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 40,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:8258:5666",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:282f93d3786ed1898462e29f0c82ec3a3ebc6b84/-1:-1",
+            "targetVariableName": "font/size/40",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "md": {
+        "$type": "number",
+        "$value": 36,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6074",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:8b4817c0d3b0ca8ed9f0aaf22bccb819d15d2daf/-1:-1",
+            "targetVariableName": "font/size/36",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 20,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6073",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:7f87ceff69d7f7b421e3c3e8f990af37fb76b86d/-1:-1",
+            "targetVariableName": "font/size/20",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      },
+      "xs": {
+        "$type": "number",
+        "$value": 18,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:7297:6072",
+          "com.figma.scopes": [
+            "FONT_SIZE"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:56a7b12ed44fabed12ebc272ba87759721f1f0e7/-1:-1",
+            "targetVariableName": "font/size/18",
+            "targetVariableSetId": "VariableCollectionId:685dfdc00b793f0c9560e3456014f51364ebfe76/-1:-1",
+            "targetVariableSetName": ":primitives"
+          },
+          "com.figma.isOverride": true
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "desktop"
+  }
+}
